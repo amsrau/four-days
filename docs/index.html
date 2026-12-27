@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Four days, four letters</title>
-<meta name="claude:search" content="A four-day series of personal letters to friends, one page that grows by a letter a day. Day 1 covers personal wealth management and investing: a disclosed portfolio, the 20-hole punch card and the arithmetic of compounding, a fund and its risks, returns after inflation, and lessons from 2026. Ivory pages with serif headings, an animated pipeline drawing, sliders, charts in the footnotes, an audio reading and a short video. Also a blog, newsletter or investing letter.">
+<meta name="claude:search" content="A four-day series of personal letters to friends, one page that grows by a letter a day. Day 1 covers personal wealth management and investing: a disclosed portfolio, the 20-hole punch card and the arithmetic of compounding, a fund and its risks, returns after inflation, and lessons from 2026. Ivory pages with serif headings, a tappable punch card, sliders, charts in the footnotes, an audio reading and a short video. Also a blog, newsletter or investing letter.">
 <meta name="robots" content="noindex">
-<meta name="description" content="Day 1: why my stock ideas have slowed down. Wealth, waiting and what I learned in 2026.">
+<meta name="description" content="Day 1: an update on my current holdings, how I choose investments and my outlook for 2027.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -38,34 +38,60 @@ p{margin:0 0 18px}
 .toc ol{list-style:none;margin:0;padding:4px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 24px;max-height:60vh;overflow:auto}
 .toc li a{display:flex;align-items:center;min-height:42px;font-size:15px;text-decoration:none;border-bottom:1px solid var(--rule)}
 /* opening */
-.open{padding-block:clamp(36px,6vw,72px) 26px;text-align:center}
+.open{padding-block:clamp(30px,5vw,56px) 14px}
 .open .kick{color:var(--mut);font-size:16px;margin-bottom:14px}
-.open .lede{font-size:clamp(18px,2.2vw,21px);line-height:1.5;max-width:640px;margin:20px auto 0}
+.open .lede{font-size:clamp(18px,2.2vw,21px);line-height:1.5;max-width:700px;margin:18px 0 0}
 .open .by{color:var(--mut);font-size:15px;margin:18px 0 0}
 figure{margin:34px 0 40px}
 .fig{background:var(--panel);border-radius:12px;padding:clamp(16px,3vw,30px)}
-.fig>h3{margin:0 0 4px;font:600 clamp(18px,2.2vw,22px)/1.3 Inter,sans-serif;letter-spacing:-.01em}
-.fig>p.sub{color:var(--mut);font-size:15px;margin:0 0 18px}
+.fig>h3{margin:0 0 12px;font:600 clamp(18px,2.2vw,22px)/1.3 Inter,sans-serif;letter-spacing:-.01em}
+.fig>p.sub{margin-top:-8px!important;color:var(--mut);font-size:15px;margin:0 0 18px}
 figcaption{color:var(--mut);font-size:15px;line-height:1.5;margin-top:12px}
 figcaption b{color:var(--ink)}
 .fig svg{display:block;width:100%;height:auto}svg text{font-family:Inter,system-ui,sans-serif}
 .wide{max-width:960px;margin-inline:auto}
 /* listen and watch */
-.media{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;align-items:start;padding:26px 0;border-block:1px solid var(--rule);margin-bottom:56px}
-.media h2{font:600 17px/1.3 Inter,sans-serif;letter-spacing:0;margin:0 0 12px}.media h2 span{font-weight:400;color:var(--mut)}
+.media{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:12px 0;border-block:1px solid var(--rule)}
+.media>button{display:flex;align-items:center;gap:8px;border-radius:22px;padding:0 18px;font-weight:600}.media>button span{font-weight:400;opacity:.75}
+.media button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.media>button[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.media>div{flex:1 0 100%;max-width:760px;margin-top:6px}.media .small{flex:1 0 100%;margin:2px 0 0;font-size:13px}
 video{width:100%;aspect-ratio:16/9;border-radius:10px;background:var(--panel);display:block}
 audio{width:100%;display:block}
 .chap{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 button{font:500 14px/1.2 Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:0 12px;min-height:44px;cursor:pointer}
 button:hover{border-color:var(--mut)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .small{font-size:14px;color:var(--mut);margin:12px 0 0}
+/* side panel: beside the text on wide screens, in the flow on small ones */
+.box{background:var(--panel);border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.5;margin:0 0 20px}
+.box h4{font:600 15px/1.35 Inter,sans-serif;margin:0 0 6px}.box p{margin:0}
+.holes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:230px;margin:8px 0}
+.holes button{min-height:0;aspect-ratio:1;border:0;background:none;padding:0;display:grid;place-items:center}
+.holes button::before{content:"";width:62%;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--mut);background:var(--bg)}
+.holes button:hover::before{border-color:var(--clay)}.holes button:disabled{cursor:default}.holes button:disabled::before{background:var(--clay);border-color:var(--clay);animation:pop .25s}
+@keyframes pop{from{transform:scale(1.5)}}
+/* checklist */
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:22px 0}
+.checks>div{background:var(--panel);border-radius:12px;padding:20px}
+.checks svg{width:48px;height:48px;fill:none;stroke:var(--clay);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.checks h3{font:600 18px/1.3 Inter,sans-serif;letter-spacing:-.01em;margin:10px 0 10px}
+.checks ul{list-style:none;margin:0;padding:0}.checks li{position:relative;padding:0 0 0 24px;margin:0 0 10px;font-size:15.5px;line-height:1.5}
+.checks li::before{content:"";position:absolute;left:3px;top:5px;width:6px;height:11px;border:solid var(--clay);border-width:0 2px 2px 0;transform:rotate(42deg)}
+/* risks */
+.risks details{border-top:1px solid var(--rule)}.risks details:last-child{border-bottom:1px solid var(--rule)}
+.risks summary{display:grid;grid-template-columns:30px minmax(0,1fr) auto 14px;gap:4px 12px;align-items:start;padding:16px 0;cursor:pointer;list-style:none}
+.risks summary::-webkit-details-marker{display:none}
+.risks summary::after{content:"";width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);margin:7px 3px}.risks details[open] summary::after{transform:rotate(225deg);margin-top:11px}
+.no{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--clay);color:#fff;font:600 14px Inter}
+.risks h3{font:600 18px/1.35 Inter,sans-serif;letter-spacing:-.01em;margin:1px 0 3px}.ln{display:block;color:var(--mut);font-size:15px;line-height:1.45}
+.chip{font-size:13px;font-weight:600;background:var(--clayt);color:#6d2f18;border-radius:6px;padding:4px 9px;white-space:nowrap}
+.risks .in{padding:0 0 8px 42px}
+@media(max-width:560px){.risks summary{grid-template-columns:30px minmax(0,1fr) 14px}.chip{grid-column:2;grid-row:2;justify-self:start}.risks .in{padding-left:0}}
 section.s{padding-top:22px;margin-bottom:46px}
 sup{line-height:0}sup a{font:500 12px Inter,sans-serif;text-decoration:none;color:var(--clayd);padding:6px 3px;margin:0 -1px}
 sup a:hover{text-decoration:underline}
 ol.l,ul.l{padding-left:1.25em;margin:0 0 18px}.l li{margin-bottom:14px;padding-left:4px}.l li::marker{color:var(--mut)}
 .pull{font:400 clamp(26px,3.6vw,34px)/1.22 var(--serif);margin:30px 0;letter-spacing:-.01em}
-.note{background:var(--panel);border-radius:10px;padding:16px 18px;font-size:16px;margin:0 0 22px}
-.note p:last-child{margin:0}
 /* bars */
 .row{margin-bottom:18px}.row:last-child{margin:0}
 .row>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
@@ -84,15 +110,6 @@ ol.l,ul.l{padding-left:1.25em;margin:0 0 18px}.l li{margin-bottom:14px;padding-l
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 30px;margin:18px 0 0}
 label{font-size:15px;display:block}label output{font-weight:600}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--clay);cursor:pointer}
-/* price line */
-.price{position:relative;height:118px;margin:8px 8px 0}
-.price>*{position:absolute}.price .ax{left:0;right:0;top:56px;height:14px;background:#dfdccf;border-radius:4px}
-.price .z{top:56px;height:14px}.price span{transform:translateX(-50%);font-size:14px;line-height:1.3;text-align:center;white-space:nowrap}.price .m{top:46px;width:3px;height:34px;background:var(--ink);transform:translateX(-50%)}
-/* recall */
-.recall details{border-top:1px solid var(--rule)}.recall details:last-child{border-bottom:1px solid var(--rule)}
-.recall summary{cursor:pointer;padding:16px 34px 16px 0;font:400 21px/1.35 var(--serif);position:relative;list-style:none}
-.recall summary::-webkit-details-marker{display:none}.recall summary::after{content:"+";position:absolute;right:6px;top:12px;font:400 24px Inter;color:var(--clayd)}
-.recall details[open] summary::after{content:"\2212"}.recall p{padding-right:34px}
 /* related */
 .dark{background:#1f1e1c;color:#faf9f5;padding-block:clamp(40px,6vw,68px);margin-top:60px}
 .dark .sub{color:#bdbab0;max-width:60ch}
@@ -129,15 +146,15 @@ footer{padding-block:26px 60px;color:var(--mut);font-size:14px}
 .grid{grid-template-columns:212px minmax(0,1fr);gap:48px}
 .main{position:relative}.main .col{max-width:640px;margin-inline:0}
 .main>figure.wide{max-width:none}.main>.col~figure.wide{max-width:640px;margin-inline:0}
-.open{text-align:left}.open .lede{margin-inline:0;max-width:700px}
-.sn{display:block}.sn div{position:absolute;left:684px;right:0;font-size:13.5px;line-height:1.5;color:var(--mut);padding-left:22px;border-radius:4px;transition:background .3s,box-shadow .3s}
+
+.sn{display:block}.main .box,.sn div{position:absolute;left:684px;right:0;margin:0}.main .box{font-size:14.5px}.sn div{font-size:13.5px;line-height:1.5;color:var(--mut);padding-left:22px;border-radius:4px;transition:background .3s,box-shadow .3s}
 .sn div::before{content:attr(data-n);position:absolute;left:0;color:var(--clayd);font-weight:600;font-size:12px}
 .sn sup{font-size:10px}.sn .more{display:block;color:var(--clayd);margin-top:4px}
 .sn .hot{background:var(--clayt);box-shadow:0 0 0 8px var(--clayt);color:var(--ink)}
 .fn li:not(.big){display:none}}
 @media(min-width:1400px){.wrap{max-width:1360px}}
-@media(max-width:760px){.media{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:minmax(0,1fr) auto}.lane .track{grid-column:1/-1;grid-row:2;margin-inline:10px 16px}.bar i{padding-left:7px;font-size:13px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:760px){.lane{grid-template-columns:minmax(0,1fr) auto}.lane .track{grid-column:1/-1;grid-row:2;margin-inline:10px 16px}.bar i{padding-left:4px;font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -157,174 +174,153 @@ footer{padding-block:26px 60px;color:var(--mut);font-size:14px}
 <div class="main">
   <div class="open">
     <p class="kick">Day 1 of 4: personal wealth management and investing</p>
-    <h1>Why my stock ideas have slowed down</h1>
-    <p class="lede">A few of you have asked why I suggest fewer stocks these days. I have been a net seller since the second half of 2025, and I am waiting for better prices. Here is what I hold, what I got wrong in 2026 and what I am ready for in 2027.</p>
+    <h1>An update on my current holdings</h1>
+    <p class="lede">A few of you asked why I am suggesting fewer stocks. This letter covers what I hold, how I choose investments, the risks I see in the Wagons fund, what I learned in 2026 and my outlook for 2027.</p>
     <p class="by">Madhu, December 27, 2026</p>
-  </div>
-
-  <figure class="wide">
-    <div class="fig"><h3>Ideas reach me in minutes. The right price can take years.</h3>
-      <div id="pipe"></div></div>
-    <figcaption>How an idea becomes an investment for me. The dots and punched holes are only an illustration. <button id="pause" style="margin-left:6px">Pause</button></figcaption>
-  </figure>
-
-  <div class="media">
-    <div><h2>Watch the short version <span id="vlen"></span></h2>
-      <video controls playsinline preload="metadata" poster="media/day-1.jpg" src="media/day-1.mp4"><track kind="captions" srclang="en" label="English" src="media/day-1.vtt"></video></div>
-    <div><h2>Listen to the letter <span id="alen"></span></h2>
-      <audio id="aud" controls preload="none" src="media/day-1.mp3"></audio>
-      <div class="chap" id="chap" aria-label="Jump to a chapter"></div>
-      <p class="small">Read by a computer-generated voice. The reading is a little shorter than the page.</p></div>
+    <div class="media">
+      <button id="bA" aria-expanded="false" aria-controls="pA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg>Listen <span id="alen"></span></button>
+      <button id="bV" aria-expanded="false" aria-controls="pV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch <span id="vlen"></span></button>
+      <div id="pA" hidden><audio id="aud" controls preload="none" src="media/day-1.mp3"></audio><div class="chap" id="chap" aria-label="Jump to a chapter"></div></div>
+      <div id="pV" hidden><video id="vid" controls playsinline preload="none" poster="media/day-1.jpg" src="media/day-1.mp4"><track kind="captions" srclang="en" label="English" src="media/day-1.vtt"></video></div>
+      <p class="small">Both were recorded from the first draft, in a computer-generated voice. New versions will follow.</p>
+    </div>
   </div>
 
   <div class="col">
-  <section class="s" id="what-i-hold" data-t="What I hold today">
-    <h2>What I hold today</h2>
-    <p>My disclosure first. Today I have 40% in equities, 20% in cash and 40% in fixed income funds such as PDI.<sup><a href="#n-pdi" id="r-pdi">1</a></sup> My target is 60% equities, 10% gold and 30% in cash and fixed income. If prices turn favourable, I am open to taking equities up to 90%.</p>
-    <figure><div class="fig"><h3>I hold 40% in equities, well short of my 60% target</h3><p class="sub">Share of my portfolio, by asset</p>
+  <section class="s" id="fewer-stocks" data-t="Why I am suggesting fewer stocks">
+    <h2>Why I am suggesting fewer stocks</h2>
+    <p>I have been a net seller since the second half of 2025, and I am waiting for better prices.</p>
+    <p>This follows Warren Buffett's twenty-punch rule. Imagine a card with twenty holes, one for every investment you will make in your life. Each time you invest, you punch a hole, and you cannot get it back. With only twenty, you research more, buy very few companies and wait for the right price.</p>
+    <aside class="box" id="punch"><h4>Warren Buffett's punch card</h4><div class="holes" id="holes"></div><p><b id="left">20 investments</b> left for life. Tap a hole to use one.</p></aside>
+    <p>That is where my time goes now. I check the price of a stock less often. I ask whether I have learned one or two new things about how the company makes money.</p>
+  </section>
+
+  <section class="s" id="allocation" data-t="My current asset allocation">
+    <h2>My current asset allocation</h2>
+    <p>I have 40% in equities, 20% in cash and 40% in fixed income funds such as PDI.<sup><a href="#n-pdi" id="r-pdi">1</a></sup> My target is 60% in equities, 10% in gold and 30% in cash and fixed income.</p>
+    <figure><div class="fig"><h3>Current and target allocation</h3>
       <div class="key"><span style="--k:var(--clay)">Equities</span><span style="--k:var(--gold)">Gold</span><span style="--k:var(--sky)">Fixed income funds</span><span style="--k:#6f97bd">Cash</span></div>
-      <div id="alloc"></div></div>
-      <figcaption>I own no gold in this split yet. The third bar shows how far I would go if prices fell enough.</figcaption></figure>
-    <p>Price is what you pay, value is what you get. For me, buying at the right price matters as much as buying the right company. If that takes years, I am happy to wait, and funds like PDI are where the money waits.</p>
+      <div id="alloc"></div></div></figure>
+    <aside class="box"><h4>If prices are favourable</h4><p>I am open to taking equities up to 90%. Price is what you pay, value is what you get, so buying at the right price matters to me as much as buying the right company.</p></aside>
   </section>
 
-  <section class="s" id="twenty-punches" data-t="Twenty punches for a lifetime">
-    <h2>Twenty punches for a lifetime</h2>
-    <p>You know Warren Buffett's punch card: twenty investments in a lifetime, one hole for each. It asks for more research and less activity, and that is where my time has gone.</p>
-    <p>Good businesses need years to compound. Checking the price every day is following the news. The question I ask myself is this one:</p>
-    <p class="pull">Have I learned one or two new things about how my companies make money?</p>
-    <p>The math is what makes waiting easier. At 15% a year, money doubles about every five years. Twenty years holds four doublings: 2 × 2 × 2 × 2, or 16 times your money. At 20% a year it doubles every 3.8 years, and the same twenty years gives you 38 times.<sup><a href="#n-math" id="r-math">2</a></sup></p>
-    </section></div>
-    <figure class="wide"><div class="fig"><h3>What one good punch can do</h3><p class="sub">Each hole is one doubling. Move the sliders to try your own numbers.</p>
+  <section class="s" id="checklist" data-t="My checklist for choosing investments">
+    <h2>My checklist for choosing investments</h2>
+    <p>I look for two things. In a fund, both depend on the portfolio manager. This is how I apply them to the Wagons fund and Mohnish Pabrai.</p>
+    <div class="checks">
+      <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="15" r="8"/><path d="M5 42c0-9 6-15 15-15 4 0 7 1 9.500 3M29 38l5 5 10-11"/></svg><h3>Management quality</h3>
+        <ul><li>Investing is his passion, and he cares deeply about other people's money.</li><li>He knows the business models and the people who run them, in some cases better than the founders do.</li><li>He has close access to the CEOs of his largest holdings.</li><li>He looks for asymmetric bets: a small loss if he is wrong, a large gain if he is right.</li></ul></div>
+      <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 5v38h38"/><path d="M11 36l30-9" stroke-dasharray="3 4"/><path d="M11 34l10-9 7 4L41 10M32 10h9v9"/></svg><h3>Outperformance over the index</h3>
+        <ul><li>This is alpha: the return above the market average.</li><li>Outside quant funds, I place Mohnish in the top 1% of active managers in India and the US.</li><li>I expect Wagons to compound at 15% a year or more.</li><li>Over twenty years, I would be disappointed with less than 20% a year.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="s" id="compounding" data-t="The impact of compounding">
+    <h2>The impact of compounding</h2>
+    <p>At 15% a year, money doubles about every five years. Twenty years gives you four doublings: 2 × 2 × 2 × 2, or 16 times your money. At 20% a year, it doubles every 3.8 years and grows to 38 times.<sup><a href="#n-math" id="r-math">2</a></sup></p>
+    <figure><div class="fig"><h3>How many times your money grows</h3><p class="sub">Each dot is one doubling. Before tax, with nothing taken out.</p>
       <div id="lanes"></div>
-      <div class="ctl"><label for="yrs">Years left alone: <output id="yrsO"></output><input type="range" id="yrs" min="5" max="40" value="20"></label>
-      <label for="rate">Your rate: <output id="rateO"></output><input type="range" id="rate" min="4" max="26" value="10"></label></div></div>
-      <figcaption><b>Five more points a year more than doubles the ending.</b> Over 20 years, 15% gives 16 times and 20% gives 38 times. Before tax, with nothing taken out.</figcaption></figure>
-  <div class="col">
-
-  <section class="s" id="why-wagons" data-t="Why I own the Wagons fund">
-    <h2>Why I own the Wagons fund</h2>
-    <p>The first thing I look for is the quality of management. In a fund, that means the portfolio manager. Can he beat the index?</p>
-    <p>Outside quant funds, I place Mohnish Pabrai in the top 1% of active managers across India and the US. I have yet to find a better one in all of India's mutual funds. Investing is his passion, and he cares deeply about other people's money.</p>
-    <p>He knows the business models and the people running the companies he owns. In some cases I think he knows the company better than its founder does. He has close access to the CEOs of his biggest bets, and he keeps looking for asymmetric ones: a small loss if he is wrong, a large gain if he is right.</p>
-    <p>I expect Wagons to compound at 15% a year or more. Over twenty years, I would be disappointed with less than 20%.</p>
-    <div class="note"><p><b>The record so far.</b> From September 2023 to November 2026, Wagons returned 12.5% a year. The S&amp;P 500 returned 20.0%. In 2026, through November, Wagons was ahead: 16.6% against 8.4%.<sup><a href="#n-rec" id="r-rec">3</a></sup> Three years is short for a twenty-year bet, but the proof is still to come.</p></div>
+      <div class="ctl"><label for="yrs">Years invested: <output id="yrsO"></output><input type="range" id="yrs" min="5" max="40" value="20"></label></div></div></figure>
   </section>
 
-  <section class="s" id="what-could-go-wrong" data-t="What could go wrong with Wagons">
-    <h2>What could go wrong with Wagons</h2>
-    <p>You have heard me praise Wagons many times. Let me spend this letter on the risks.</p>
-    <h3>It depends on one man</h3>
-    <p>Mohnish is the single point of failure. The prospectus says that without him, the fund would have to liquidate.<sup><a href="#n-key" id="r-key">4</a></sup> He is 62. I wish him a long and happy life, and he seems to live it with little stress and few regrets.</p>
-    <p>It is a little sad that he is not handing the fund to his daughter. I also respect it. We invested in Mohnish, and he earned that trust himself. Monsoon Pabrai has already shown herself to be a wise investor. I will keep following her portfolio, and I may make it part of mine.</p>
-    <p>My own job is to lean into his principles while I can, and get good enough to beat the index myself.</p>
-    <h3>A quarter of it is in Turkey</h3>
-    <p>Turkey is going through one of its hardest periods. Politics and poor economic policy, which I also see in India, have kept inflation near 30%. The lira has lost about 42% of its value against the dollar in three years.<sup><a href="#n-tur" id="r-tur">5</a></sup></p>
-    <figure><div class="fig"><h3>Where the Wagons money sits</h3><p class="sub">Share of the fund, from its file dated December 28, 2026</p><div id="hold"></div></div>
-      <figcaption>Turkey is <b>27%</b> of the fund. Kaspi adds to that, because its next big bet is there too. My grouping of the fund's <a href="https://www.wagonsetf.com/fund-summary">daily holdings file</a>, which is dated one trading day ahead.</figcaption></figure>
-    <h3>TAV Airports has been slow</h3>
-    <p>TAV has not grown as I hoped. The war in the Middle East and a slower European economy have held it back. I expect it to pick up in the later part of 2027 and still be a compounder by 2030.<sup><a href="#n-tav" id="r-tav">6</a></sup></p>
-    <h3>Kaspi has to work twice</h3>
-    <p>Kaspi looks like the golden opportunity Mohnish found in 2026. The real test is its size. Will it return 5 to 20 times, or 50 times and more?</p>
-    <p>That depends on Turkey.<sup><a href="#n-kas" id="r-kas">7</a></sup> The economy there is weak, and what makes a super app work in Kazakhstan may not travel. Even so, I expect at least 12% to 15% a year over five years, which is close to doubling.</p>
-    <h3>Coal is now mostly Warrior</h3>
-    <p>Warrior Met Coal has become the largest holding, at 12.4% of the fund. It can make money even when the coal industry is in a downturn. Alpha Metallurgical is still there and the fund owns more shares than a year ago, but it is a smaller slice: 4.8%, down from 5.9%.<sup><a href="#n-coal" id="r-coal">8</a></sup></p>
-    <h3>What else has my attention: Gimat</h3>
-    <p>Gimat is trying to become Turkey's Costco. It has two stores today. If it can grow across the country, it could be a gold mine for Wagons.<sup><a href="#n-gim" id="r-gim">9</a></sup></p>
-    <h3>The price I am waiting for</h3>
-    <p>I think the market will struggle to see the long-term value in Wagons, so 2027 may be flat or slow. The fund has also traded above the value of its holdings on 212 of its 222 trading days.<sup><a href="#n-pre" id="r-pre">10</a></sup> I will wait for $10 to $12 before I buy more.</p>
-    <figure><div class="fig"><h3>It needs to fall another 13% to reach my range</h3><p class="sub">Wagons (WAGN) share price</p>
-      <div class="price" role="img" aria-label="Price line. My buying range is 10 to 12 dollars. The December 24 close was 13.86 dollars. The 2026 range was 13.30 to 16.35 dollars."><div class="ax"></div>
-      <div class="z" style="left:12.5%;width:25%;background:var(--clay)"></div><div class="z" style="left:53.75%;width:38.1%;background:var(--grey,#a9a699)"></div>
-      <div class="m" style="left:60.75%"></div>
-      <span style="left:25%;top:78px"><b>$10 to $12</b><br>I would buy</span><span style="left:60.75%;top:2px"><b>$13.86</b><br>December 24</span><span style="left:76%;top:78px"><b>$13.30 to $16.35</b><br>closes since listing</span></div></div></figure>
+  <section class="s" id="risks" data-t="Risks in the Wagons fund">
+    <h2>Risks in the Wagons fund</h2>
+    <p>You have heard me praise Wagons many times. These are the six risks I watch. Open any of them for the detail.</p>
+    <div class="risks">
+    <details open><summary><span class="no">1</span><span><h3 id="risk-mohnish">Mohnish Pabrai is a single point of failure</h3><span class="ln">Without him, the fund would have to liquidate.</span></span><span class="chip">Key person</span></summary>
+      <div class="in"><p>The prospectus says so directly.<sup><a href="#n-key" id="r-key">3</a></sup> Mohnish is 62. I wish him a long and happy life, and he seems to live it with little stress and few regrets.</p>
+      <p>It is a little sad that he is not handing the fund to his daughter, and I respect the decision. Whoever invested in this fund invested in Mohnish, because he earned that trust himself.</p>
+      <aside class="box"><h4>Monsoon Pabrai</h4><p>His daughter has already shown herself to be a wise investor. I will keep following her portfolio, and I may make it part of mine.</p></aside>
+      <p>My own job is to learn his principles while I can, and become good enough to beat the index myself.</p></div></details>
+    <details><summary><span class="no">2</span><span><h3 id="risk-turkey">27% of the portfolio is in Turkish companies</h3><span class="ln">High inflation and a falling lira reduce what these companies are worth in dollars.</span></span><span class="chip">Country</span></summary>
+      <div class="in"><p>Turkey is going through one of its hardest periods. Politics and poor economic policy, which I also see in India, have kept inflation near 30%. The lira has lost about 42% of its value against the dollar in three years.<sup><a href="#n-tur" id="r-tur">4</a></sup> Four companies make up this part of the fund.<sup><a href="#n-hold" id="r-hold">5</a></sup></p>
+      <p><b>Gimat is also an interesting Turkey bet.</b> It is trying to become the Costco of Turkey and has two stores today. If it can grow across the country, it could be a gold mine for Wagons.<sup><a href="#n-gim" id="r-gim">6</a></sup></p></div></details>
+    <details><summary><span class="no">3</span><span><h3 id="risk-tav">TAV Airports is growing slower than I expected</h3><span class="ln">I expect growth to pick up in the later part of 2027.</span></span><span class="chip">Growth</span></summary>
+      <div class="in"><p>The war in the Middle East and a slower European economy have held it back. I still expect it to be a compounder by 2030.<sup><a href="#n-tav" id="r-tav">7</a></sup></p></div></details>
+    <details><summary><span class="no">4</span><span><h3 id="risk-kaspi">Kaspi needs its Hepsiburada acquisition in Turkey to succeed</h3><span class="ln">The size of the return depends on how well Kaspi does outside Kazakhstan.</span></span><span class="chip">Execution</span></summary>
+      <div class="in"><p>Kaspi looks like the golden opportunity Mohnish found in 2026. The open question is whether it returns 5 to 20 times, or 50 times and more.</p>
+      <p>That depends on the Hepsiburada acquisition in Turkey.<sup><a href="#n-kas" id="r-kas">8</a></sup> The Turkish economy is weak, and what makes a super app work in Kazakhstan may not work there. Even so, I expect at least 12% to 15% a year over five years, which is close to doubling.</p></div></details>
+    <details><summary><span class="no">5</span><span><h3 id="risk-coal">Coal is 17% of the portfolio, led by Warrior Met Coal</h3><span class="ln">Warrior is now the largest single holding, at 12.4%.</span></span><span class="chip">Sector</span></summary>
+      <div class="in"><p>Warrior can make money even when the coal industry is in a downturn. The rest is Alpha Metallurgical, at 4.8%, down from 5.9% a year ago.<sup><a href="#n-coal" id="r-coal">9</a></sup></p></div></details>
+    <details><summary><span class="no">6</span><span><h3 id="risk-discount">The market may undervalue Wagons, as it does conglomerates</h3><span class="ln">Investors cannot easily tell which holdings will work or what growth to price in.</span></span><span class="chip">Valuation</span></summary>
+      <div class="in"><p>A conglomerate owns many unrelated businesses. Investors struggle to judge which parts will work, which will not and how fast the whole will grow, so they often pay less than the parts are worth. This is called the conglomerate discount. Wagons holds a similar mix, so its share price may be flat or slow in 2027.<sup><a href="#n-pre" id="r-pre">10</a></sup></p>
+      <p><b>My buying range is $10 to $12.</b> Wagons closed at $13.86 on December 24, so it would need to fall about 13% to reach the top of that range.</p></div></details>
+    </div>
   </section>
 
-  <section class="s" id="safety-first" data-t="Five years without a paycheck">
-    <h2>Five years without a paycheck</h2>
-    <p>My first priority is having enough cash within reach. If I could not find work for more than five years, I want life to go on comfortably.</p>
-    <p>Life is unpredictable, and the insurance industry makes its money from that. Over the long term I want to need less insurance and pay less for it. Health insurance is the exception. Healthcare costs are rising at double-digit rates, and it is tough to find another investment that keeps up.</p>
-    <p>AI makes life harder to predict, at least in the near to medium term. That is one more reason to keep the cushion.</p>
+  <section class="s" id="liquidity" data-t="Liquidity for rainy days">
+    <h2>Liquidity for rainy days</h2>
+    <p>My first priority is having enough cash within reach. If I could not find work for more than five years, I want life to go on comfortably. AI makes life harder to predict in the near to medium term, which is one more reason to keep this reserve.</p>
+    <aside class="box"><h4>Insurance</h4><p>Over the long term, I want to need less insurance and pay less for it. Health insurance is the exception. Healthcare costs are rising at double-digit rates, and it is hard to find another investment that keeps up.</p></aside>
   </section>
 
-  <section class="s" id="after-inflation" data-t="Growth only counts after inflation">
-    <h2>Growth only counts after inflation</h2>
-    <p>The long-term return on the S&amp;P 500 is about 9% a year. Take away 3% inflation and roughly 6% is left. The Nifty's long-term return is about 12%. Take away 6% inflation and you are left with a little under 6%.<sup><a href="#n-inf" id="r-inf">11</a></sup></p>
-    <p>So the bigger Indian number buys you about the same. Then the currency takes its share: the rupee has lost close to 4% a year against the dollar for twenty years. That is why I believe US equities will compound faster than India, or any other emerging market.</p>
-    <figure><div class="fig"><h3>What a headline return leaves you</h3><p class="sub">Growth in what your money can buy, per year</p>
+  <section class="s" id="after-inflation" data-t="Net growth after inflation">
+    <h2>Net growth after inflation is the metric I look for</h2>
+    <p>The long-term return on the S&amp;P 500 is about 9% a year. Take away 3% inflation and roughly 6% is left. The Nifty's long-term return is about 12%. Take away 6% inflation and a little under 6% is left.<sup><a href="#n-inf" id="r-inf">11</a></sup></p>
+    <p>Before currency, the two are about equal. The rupee has also lost close to 4% a year against the dollar for twenty years. That is why I believe US equities will compound faster than India, or any other emerging market.</p>
+    <figure><div class="fig"><h3>Net growth per year, after inflation</h3>
       <div id="net"></div>
       <div class="ctl"><label for="inf">Inflation your family feels in India: <output id="infO"></output><input type="range" id="inf" min="3" max="16" step="0.5" value="10"></label></div></div>
-      <figcaption>India's official rate was 6.2% in November 2026. If your phone bill, insurance and healthcare are rising faster, <b>your own rate is higher</b>. Slide it and see.</figcaption></figure>
-    <h3>Stand where growth is fastest</h3>
-    <p>I try to be on the side of higher inflation, because that is usually where the growth is. In my career, this means choosing the right industry and type of job over a steady climb up the promotion ladder. In investing, it means the same thing. Of everything in my life, this is the factor I can control most.</p>
+      <figcaption>India's official rate was 6.2% in November 2026. If your phone, insurance and healthcare bills rise faster than that, your own rate is higher.</figcaption></figure>
+    <h3>Position your career and assets where growth outpaces inflation</h3>
+    <p>Growth is usually strongest in the industries where prices and pay are rising fastest, so I try to be on that side. In my career, this means choosing the right industry and type of job over a steady climb up the promotion ladder. Skills can lose value over time, just as money does, so the choice of industry matters even more. In investing, the same rule applies. Of everything in my life, this is the factor I can control most.</p>
   </section>
 
-  <section class="s" id="sold" data-t="What I sold in 2026">
-    <h2>What I sold in 2026</h2>
-    <p>I sold Core Natural Resources (CNR), PulteGroup (PHM), Toll Brothers (TOL) and Occidental (OXY). They trade at more or less the prices I sold them at, so waiting has cost me little.<sup><a href="#n-sold" id="r-sold">12</a></sup></p>
-    <p>I sold because I did not see them rising soon, with US economic activity weak outside AI. They are good long-term companies. They stay on my watchlist for the right price, and meanwhile Wagons has given me some better alternatives.</p>
+  <section class="s" id="sold" data-t="Stocks I sold in 2026">
+    <h2>Stocks I sold in 2026</h2>
+    <p>I sold Core Natural Resources (CNR), PulteGroup (PHM), Toll Brothers (TOL) and Occidental (OXY). They trade at more or less the prices I sold them at.</p>
+    <p>I did not see them rising soon, with US economic activity weak outside AI. They are good long-term companies and stay on my watchlist for the right price. Meanwhile, Wagons has given me some better alternatives.</p>
   </section>
 
-  <section class="s" id="learned" data-t="Seven things 2026 taught me">
-    <h2>Seven things 2026 taught me</h2>
+  <section class="s" id="learned" data-t="Lessons from 2026">
+    <h2>Lessons from 2026</h2>
     <ol class="l">
-      <li><b>AI can bend the index.</b> I was late to see this. The usual rule is about 10% a year for the S&amp;P 500. Heavy AI spending and faster adoption could lift that to 12% to 15% for a while, with the top ten companies doing most of the work. More on Day 2.</li>
-      <li><b>Moving money out of the US was harder than I thought.</b> US debt is a weakness, so I looked to Europe and emerging markets. I expected Europe to answer MAGA with its own push for innovation and investment. Instead, Europe, India, Brazil and Turkey showed me again how weak the socialist approach is.</li>
-      <li><b>It is time to own some AI.</b> I have stayed out of AI stocks until now. AI is changing society and business at the root, so I am moving beyond relying on the index alone. I will start with 1% of my assets and may grow it to 10% in two to three years, if the market allows. I expect it to match or beat Wagons. Held long enough to pass on, it could become a 100-bagger.</li>
-      <li><b>Long term means something new as I age.</b> Long term at 80 means passing wealth on. So which part of my portfolio will have compounded enough to spend when I am 60? That is now a key question for me.</li>
-      <li><b>AI reached my fixed income too.</b> I underestimated this one. Everyone expects high returns from AI, and I believe that has pushed interest rates up. PDI is down about 24% this year. I expect this to correct in two years as US rates come down.<sup><a href="#n-fed" id="r-fed">13</a></sup></li>
-      <li><b>AI is changing what time means for a business.</b> How fast it grows, how fast it gains value and how long it lives are all moving. More on Day 2.</li>
-      <li><b>AI can widen my circle of competence.</b> I am building three tools. The first is a wiki of Mohnish's investments and thinking, drawn from his investor letters and YouTube videos, and it is in beta. The second is an agent that automates most of the steps in valuing a stock. The third is a research agent that teaches me the economics of AI. I will share more as they grow.</li>
+      <li><b>AI spending could raise index returns.</b> I was late to see this. The usual rule is about 10% a year for the S&amp;P 500. Heavy AI spending and faster adoption could lift that to 12% to 15% for a while, with the top ten companies doing most of the work. More on Day 2.</li>
+      <li><b>Moving money out of the US is harder than I expected.</b> US debt is a weakness, so I looked to Europe and emerging markets. I expected Europe to answer MAGA with its own push for innovation and investment. Instead, Europe, India, Brazil and Turkey showed me again how weak the socialist approach is.</li>
+      <li><b>I plan to start investing in AI stocks.</b> I have stayed out of them until now. AI is changing society and business at the root, so relying on the index alone is no longer enough for me. I will start with 1% of my assets and may grow it to 10% in two to three years, if the market allows. I expect it to match or beat Wagons. Held long enough to pass on, it could become a 100-bagger.</li>
+      <li><b>My definition of long term changes with age.</b> At 80, long term means passing wealth on. So which part of my portfolio will have compounded enough to spend when I am 60? That is now a key question for me.</li>
+      <li><b>AI expectations also hurt my fixed income funds.</b> I underestimated this one. Everyone expects high returns from AI, and I believe that has pushed interest rates up. PDI is down about 24% this year. I expect this to correct in two years as US rates come down.<sup><a href="#n-fed" id="r-fed">12</a></sup></li>
+      <li><b>AI is changing how fast businesses grow and how long they last.</b> That affects how I value them. More on Day 2.</li>
+      <li><b>AI can expand my circle of competence.</b> I am building three tools. The first is a wiki of Mohnish's investments and thinking, drawn from his investor letters and YouTube videos, and it is in beta. The second is an agent that automates most of the steps in valuing a stock. The third is a research agent that teaches me the economics of AI. I will share more as they grow.</li>
     </ol>
   </section>
 
-  <section class="s" id="ready-for-2027" data-t="What I am ready for in 2027">
-    <h2>What I am ready for in 2027</h2>
+  <section class="s" id="outlook" data-t="My outlook for 2027">
+    <h2>My outlook for 2027</h2>
     <ol class="l">
-      <li><b>A fragile market.</b> AI will drive extreme swings, up and down. A 20% to 30% fall in the S&amp;P 500 would not surprise me, even if it lasts only a short time. From today's level, that means somewhere between 5,200 and 5,950.<sup><a href="#n-spx" id="r-spx">14</a></sup></li>
+      <li><b>A volatile market.</b> AI will drive large swings, up and down. A 20% to 30% fall in the S&amp;P 500 would not surprise me, even if it lasts only a short time. From today's level, that means somewhere between 5,200 and 5,950.<sup><a href="#n-spx" id="r-spx">13</a></sup></li>
       <li><b>More disappointment in Indian equities.</b> Headlines may say 12% to 15% growth. For a family whose telecom, insurance and healthcare bills rise at double-digit rates, 15% can shrink to less than 5%, or to nothing.</li>
-      <li><b>Acting on the day.</b> I will keep working on how quickly and calmly I can buy the right companies when the market is down.</li>
+      <li><b>Buying when the market is down.</b> I will keep working on how quickly and calmly I can buy the right companies on those days.</li>
     </ol>
   </section>
 
-  <section class="s" id="crypto" data-t="Two assets I do not own">
-    <h2>Two assets I do not own</h2>
-    <p>You may be interested in these, so here is my view.</p>
-    <p><b>Bitcoin.</b> People worry about what AI could do to cryptography, and I think that has weighed on the price.<sup><a href="#n-btc" id="r-btc">15</a></sup> I expect the worry to calm down in 2027. I still think the AI ecosystem will compound faster than any other asset.</p>
+  <section class="s" id="crypto" data-t="My view on Bitcoin and Ether">
+    <h2>My view on Bitcoin and Ether</h2>
+    <p>I own neither, but some of you may be interested.</p>
+    <p><b>Bitcoin.</b> People worry about what AI could do to cryptography, and I think that has weighed on the price.<sup><a href="#n-btc" id="r-btc">14</a></sup> I expect the worry to ease in 2027. I still think the AI ecosystem will compound faster than any other asset.</p>
     <p><b>Ether.</b> It should get some of the same relief. Turning real assets into digital tokens is a trend that will continue, and Ether will benefit. I expect the businesses that use tokens to gain more than Ether itself, in the way a gold miner's stock can gain more than a gold coin.</p>
-  </section>
-
-  <section class="s recall" id="remember" data-t="Can you remember these five?">
-    <h2>Can you remember these five?</h2>
-    <p>Try to answer before you tap.</p>
-    <details><summary>How many times does your money grow at 15% a year for 20 years?</summary><p>16 times. Four doublings, one about every five years.</p></details>
-    <details><summary>What should you check about a stock you own, instead of its price?</summary><p>Whether you have learned one or two new things about how the company makes money.</p></details>
-    <details><summary>What is the biggest risk in Wagons?</summary><p>One man. Without Mohnish, the fund would have to liquidate.</p></details>
-    <details><summary>India returns 12% and the US returns 9%. Who is ahead after inflation?</summary><p>They nearly tie, at a little under 6% each. The falling rupee then puts the US ahead.</p></details>
-    <details><summary>How much am I putting into AI?</summary><p>1% of my assets to start, and perhaps 10% in two to three years.</p></details>
   </section>
   </div>
 <div class="col fn" id="footnotes" data-t="Footnotes and charts"><h2>Footnotes and charts</h2>
 <ol>
 <li id="n-pdi"><div><p>PDI is the PIMCO Dynamic Income Fund. It borrows money to raise its income, so its price moves far more than cash does. It closed at $13.51 on December 24, 2026, down from $17.71 at the end of 2025. It paid about $2.65 a share over the last twelve months. <a class="back" href="#r-pdi" aria-label="Back to text">↩</a></p></div></li>
 <li id="n-math"><div><p>Ending multiple = (1 + rate)<sup>years</sup>. 1.15<sup>20</sup> = 16.4, which is 2<sup>4.0</sup>. 1.20<sup>20</sup> = 38.3, which is 2<sup>5.3</sup>. A shortcut: divide 72 by the rate to get the years per doubling. <a class="back" href="#r-math" aria-label="Back to text">↩</a></p></div></li>
-<li id="n-rec"><div><p>Returns to November 30, 2026, after fees, on net asset value: 12.48% a year for Wagons since September 29, 2023, and 20.04% for the S&amp;P 500 with dividends. Year to date: 16.63% and 8.41%. The fund charges 0.90% a year. Before February 2026 it was a mutual fund. <a href="https://wagonsfund.b-cdn.net/Pabrai%20Wagons%20ETF%20Investor%20Presentation.pdf">Investor presentation, page 11</a>. <a class="back" href="#r-rec" aria-label="Back to text">↩</a></p></div></li>
 <li id="n-key"><div><p>From the "Key Man Risk" section of the <a href="https://www.sec.gov/Archives/edgar/data/811030/000089418926029843/ck0000811030-20261028.htm">October 2026 prospectus</a>: "In the absence of Mr. Pabrai, the Fund would not be able to continue to operate and would have to liquidate." <a class="back" href="#r-key" aria-label="Back to text">↩</a></p></div></li>
 <li id="n-tur" class="big" data-more="See the chart"><div><p>Yearly inflation peaked at 75.45% in May 2024 and was 30.08% in November 2026. A dollar bought 29.5 lira at the end of 2023 and 50.8 at the end of November 2026.</p>
   <figure><div class="fig"><h3 id="turT"></h3><p class="sub" id="turS"></p><div class="tabs" id="turB"></div><div class="plot" id="tur"></div></div>
   <figcaption>Inflation: Turkish Statistical Institute (TurkStat), December 2023 to November 2026. Lira: month-end rate from Yahoo Finance.</figcaption></figure>
   <details><summary>See the numbers</summary><div class="scroll"><table id="turN"></table></div></details>
   <p>Economists keep the word hyperinflation for prices rising about 50% a month. Turkey's is very high, but well short of that. <a class="back" href="#r-tur" aria-label="Back to text">↩</a></p></div></li>
+<li id="n-hold"><div><p>Turkey is 27.2% of the fund: Reysas, Gimat, TAV and TAB Gida. The other large groups are offshore drilling (20%), coal (17%), the Constellation Software family (15%) and India (10%). My grouping of the <a href="https://www.wagonsetf.com/fund-summary">daily holdings file</a> for December 28, 2026, which the fund dates one trading day ahead. <a class="back" href="#r-hold" aria-label="Back to text">↩</a></p></div></li>
+<li id="n-gim"><div><p>Gimat (GMTAS in Istanbul) was 5.0% of Wagons on December 28, 2026. It has no link to Costco. The comparison is the fund manager's, who also notes that opening stores carries real risk. <a class="back" href="#r-gim" aria-label="Back to text">↩</a></p></div></li>
 <li id="n-tav"><div><p>TAV was 4.6% of Wagons on December 28, 2026. The fund held 2.43 million shares, down from 2.98 million on September 30. Mohnish has also pointed to grounded aircraft engines, late Boeing deliveries and low passenger fees in Almaty (shareholder call, June 10, 2026). <a class="back" href="#r-tav" aria-label="Back to text">↩</a></p></div></li>
 <li id="n-kas"><div><p>Kaspi owns most of the Turkish shopping site Hepsiburada and completed its purchase of Rabobank's Turkish bank on July 14, 2026 (<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=1985487&amp;type=6-K">company filings</a>). Wagons believes the Kazakh business alone is worth more than $50 billion, against a market value of $17 billion. That is the manager's own estimate. Over five years, 12% a year gives 1.8 times and 15% gives 2.0 times. <a class="back" href="#r-kas" aria-label="Back to text">↩</a></p></div></li>
 <li id="n-coal"><div><p>Alpha shares held by Wagons: 30,470 on December 31, 2025 and 92,228 on December 28, 2026. The fund itself grew from $103 million to $292 million, which is why more shares can still be a smaller slice. From the fund's reports and daily holdings file. <a class="back" href="#r-coal" aria-label="Back to text">↩</a></p></div></li>
-<li id="n-gim"><div><p>Gimat (GMTAS in Istanbul) was 5.0% of Wagons on December 28, 2026. It has no link to Costco. The comparison is the fund manager's, who also notes that opening stores carries real risk. <a class="back" href="#r-gim" aria-label="Back to text">↩</a></p></div></li>
 <li id="n-pre" class="big" data-more="See the chart"><div><p>From listing on February 9 to December 24, 2026: 212 days at a premium, 2 days level and 8 days at a discount. The typical premium was 0.45%. On December 24 it was 0.73%, with a price of $13.86 against holdings worth $13.76 a share.</p>
   <figure><div class="fig"><h3>Wagons has traded at a premium on 95% of days</h3><p class="sub">Price above or below the value of its holdings, each trading day of 2026</p><div class="plot" id="pre"></div></div>
   <figcaption>My count from the daily file on the <a href="https://www.wagonsetf.com/fund-summary">fund summary page</a>.</figcaption></figure>
-  <p>The premium is small. Waiting for $10 to $12 is mostly a bet that the holdings themselves get cheaper. <a class="back" href="#r-pre" aria-label="Back to text">↩</a></p></div></li>
+  <p>An exchange-traded fund usually trades close to the value of its holdings, so a true conglomerate discount is unlikely to last here. A price of $10 to $12 would mostly mean that the holdings themselves got cheaper. <a class="back" href="#r-pre" aria-label="Back to text">↩</a></p></div></li>
 <li id="n-inf"><div><p>The 9%, 12%, 3% and 6% are my round long-term figures. After inflation: 1.09 ÷ 1.03 = 5.8% and 1.12 ÷ 1.06 = 5.7%. India's consumer inflation was 6.17% in November 2026. A dollar cost 44 rupees in December 2006 and 93 in December 2026, which is 3.8% a year. <a class="back" href="#r-inf" aria-label="Back to text">↩</a></p></div></li>
-<li id="n-sold" class="big" data-more="See the prices" data-side="Since the start of 2026, CNR is down 9%, PHM 3% and TOL 3%. OXY is up 28%."><div><p>For reference, where each stock began the year and where it is now:</p><div class="scroll"><table><tr><th>Stock</th><th>Dec 31, 2025</th><th>Dec 24, 2026</th><th>Change</th></tr><tr><td>CNR</td><td>$88.51</td><td>$80.88</td><td>−9%</td></tr><tr><td>PHM</td><td>$117.26</td><td>$113.93</td><td>−3%</td></tr><tr><td>TOL</td><td>$135.22</td><td>$131.23</td><td>−3%</td></tr><tr><td>OXY</td><td>$41.12</td><td>$52.54</td><td>+28%</td></tr></table></div><p>Closing prices without dividends, Yahoo Finance. <a class="back" href="#r-sold" aria-label="Back to text">↩</a></p></div></li>
 <li id="n-fed"><div><p>The link from AI to interest rates is my reading. The US ten-year yield rose from 4.16% to 5.03% during 2026. My two-year view also goes against the Federal Reserve's own outlook: in December it raised its rate to between 4.00% and 4.25%, and its members expect 4.6% by the end of 2027. <a class="back" href="#r-fed" aria-label="Back to text">↩</a></p></div></li>
 <li id="n-spx"><div><p>The S&amp;P 500 closed at 7,431 on December 24, 2026. <a class="back" href="#r-spx" aria-label="Back to text">↩</a></p></div></li>
 <li id="n-btc"><div><p>Bitcoin was near $49,900 on December 27, 2026, down 43% for the year. Ether was near $1,600, down 46%. Yahoo Finance. <a class="back" href="#r-btc" aria-label="Back to text">↩</a></p></div></li>
@@ -349,27 +345,30 @@ const DAYS=[
  {n:4,live:false,short:'My views on India'}];
 /* Threads shared across days. "to" is a section id once that day is live. */
 const THREADS=[
- {t:'AI and the stock market',items:[{d:1,to:'learned',s:'Why AI could bend the S&P 500'},{d:2,to:'day-2',s:'Anthropic, the US and superintelligence'}]},
- {t:'What time means for a business',items:[{d:1,to:'learned',s:'AI and the life of a business'},{d:2,to:'day-2',s:'How superintelligence changes growth and value'}]},
- {t:'What we pass on',items:[{d:1,to:'learned',s:'Long term at 80 means the next generation'},{d:3,to:'day-3',s:'Your children and grandchildren'}]},
- {t:'India after inflation',items:[{d:1,to:'after-inflation',s:'What 12% leaves after inflation'},{d:4,to:'day-4',s:'My views on India'}]}];
+ {t:'AI and the stock market',items:[{d:1,to:'learned',s:'Why AI spending could raise index returns'},{d:2,to:'day-2',s:'Anthropic, the US and superintelligence'}]},
+ {t:'AI and how businesses grow',items:[{d:1,to:'learned',s:'How long businesses last'},{d:2,to:'day-2',s:'How superintelligence changes growth and value'}]},
+ {t:'Passing wealth on',items:[{d:1,to:'learned',s:'How my definition of long term changes'},{d:3,to:'day-3',s:'Your children and grandchildren'}]},
+ {t:'India after inflation',items:[{d:1,to:'after-inflation',s:'Net growth after inflation'},{d:4,to:'day-4',s:'My views on India'}]}];
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const live=n=>DAYS[n-1].live;
 
 /* footnotes as side notes. Every <li id="n-x"> is numbered here and copied beside its reference r-x.
    Notes with class "big" (charts, tables) also stay at the foot of the page. */
+const reveal=e=>{const d=e&&e.closest('details');if(d)d.open=true;return e};
 const wide=matchMedia('(min-width:1280px)');
 document.querySelectorAll('.main').forEach(m=>{const a=document.createElement('aside');a.className='sn';a.setAttribute('aria-label','Side notes');
-  m.querySelectorAll('.fn li').forEach((l,i)=>{l.dataset.n=i+1;const d=document.createElement('div'),c=l.querySelector('p').cloneNode(true);c.querySelectorAll('.back').forEach(b=>b.remove());
+  m.querySelectorAll('.fn li').forEach((l,i)=>{l.dataset.n=i+1;const q=$('r-'+l.id.slice(2));if(q)q.textContent=i+1;const d=document.createElement('div'),c=l.querySelector('p').cloneNode(true);c.querySelectorAll('.back').forEach(b=>b.remove());
    d.dataset.n=i+1;d.id='s-'+l.id.slice(2);d.innerHTML=l.dataset.side||c.innerHTML;if(l.dataset.more)d.innerHTML+=`<a class="more" href="#${l.id}">${l.dataset.more}</a>`;a.append(d)});
   m.append(a);new ResizeObserver(()=>place(m)).observe(m)});
-function place(m){if(!wide.matches)return;const o=m.getBoundingClientRect().top;let y=0;m.querySelectorAll('.sn div').forEach(d=>{const f=$('r-'+d.id.slice(2));if(!f)return;
-  const t=Math.max(y,f.getBoundingClientRect().top-o-3);d.style.top=t+'px';y=t+d.offsetHeight+20})}
+function place(m){const L=[...m.querySelectorAll('.sn div,.box')];if(!wide.matches){L.forEach(d=>d.style.top='');return}
+  const o=m.getBoundingClientRect().top;let y=0;
+  L.map(d=>{const f=d.classList.contains('box')?d.previousElementSibling:$('r-'+d.id.slice(2)),shown=f&&f.checkVisibility();if(!d.classList.contains('box'))d.hidden=!shown;return[d,shown?f.getBoundingClientRect().top-o-3:-1]})
+   .filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]).forEach(([d,t])=>{t=Math.max(y,t);d.style.top=t+'px';y=t+d.offsetHeight+20})}
 const hot=(k,on)=>{const d=$('s-'+k);d&&d.classList.toggle('hot',on)};
 document.querySelectorAll('sup a[id^=r-]').forEach(a=>{const k=a.id.slice(2);a.onmouseenter=()=>hot(k,true);a.onmouseleave=()=>hot(k,false);
   a.addEventListener('click',e=>{if(!wide.matches)return;e.preventDefault();hot(k,true);setTimeout(()=>hot(k,false),1600)})});
 /* a link to a note that now lives in the margin lands on its place in the text */
-const spot=()=>{const h=location.hash.slice(1),e=$(h);return e&&h.startsWith('n-')&&wide.matches&&!e.classList.contains('big')?$('r-'+h.slice(2)):e};
+const spot=()=>{const h=location.hash.slice(1),e=$(h);return e&&h.startsWith('n-')&&wide.matches&&!e.classList.contains('big')?reveal($('r-'+h.slice(2))):reveal(e)};
 
 /* days, contents, routing */
 let cur=1;
@@ -380,8 +379,9 @@ function show(n){cur=n;document.querySelectorAll('.day').forEach(a=>a.hidden=a.i
   $('tocl').innerHTML=S.map(s=>`<li>${li(s)}</li>`).join('');
   document.querySelector(`#day-${n} .side`).innerHTML='<p>In this letter</p><ol>'+S.map(s=>{const k=[...s.querySelectorAll('h3:not(.fig h3)')];return`<li>${li(s)}${k.length>1?`<ol>${k.map(x=>`<li>${li(x)}</li>`).join('')}</ol>`:''}</li>`}).join('')+'</ol>'}
 function route(){const el=$(location.hash.slice(1)),day=el&&el.closest('.day');const n=day?+day.id.slice(4):DAYS.filter(d=>d.live).pop().n;
-  if(n!==cur||!$('days').innerHTML){show(n);if(el)spot().scrollIntoView()}}
+  if(n!==cur||!$('days').innerHTML)show(n);if(el)spot().scrollIntoView()}
 addEventListener('hashchange',route);route();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)reveal($(a.hash.slice(1)))});
 $('tocl').addEventListener('click',()=>$('toc').open=false);
 let was='';
 const mark=()=>{const at=q=>{let t=null;document.querySelectorAll(q).forEach(s=>{if(s.getBoundingClientRect().top<170)t=s});return t};
@@ -392,38 +392,36 @@ const mark=()=>{const at=q=>{let t=null;document.querySelectorAll(q).forEach(s=>
 addEventListener('scroll',mark,{passive:true});mark();
 document.querySelectorAll('[data-related]').forEach(b=>b.innerHTML=THREADS.map(h=>`<article><h3>${h.t}</h3><ul>${h.items.map(i=>`<li>${live(i.d)?`<a href="#${i.to}">${i.s}</a>`:i.s}<small>Day ${i.d}${live(i.d)?'':', coming'}</small></li>`).join('')}</ul></article>`).join(''));
 
-/* the pipeline */
-let run=!still,t0=0,last=0,seen=true;
-const draw=()=>{$('pipe').innerHTML=pipe(t0,innerWidth<700)};
-function tick(n){if(run&&seen){t0+=Math.min(.06,(n-last)/1000);draw()}last=n;requestAnimationFrame(tick)}
-if(still)t0=21;draw();requestAnimationFrame(tick);
-new IntersectionObserver(e=>seen=e[0].isIntersecting).observe($('pipe'));addEventListener('resize',draw);
-const lab=()=>$('pause').textContent=run?'Pause':'Play';lab();$('pause').onclick=()=>{run=!run;lab()};
+/* Buffett's punch card: a used hole stays used */
+$('holes').innerHTML=Array.from({length:20},(_,i)=>`<button aria-label="Use investment ${i+1}"></button>`).join('');
+$('holes').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;b.disabled=true;const n=document.querySelectorAll('#holes button:not(:disabled)').length;$('left').textContent=n+(n===1?' investment':' investments')};
 
 /* listen */
 const A=$('aud'),mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-if(window.MEDIA){$('alen').textContent=mm(MEDIA.audio)+' minutes';$('vlen').textContent=mm(MEDIA.video)+' minutes';
+if(window.MEDIA){$('alen').textContent=mm(MEDIA.audio);$('vlen').textContent=mm(MEDIA.video);
  $('chap').innerHTML=MEDIA.chapters.map(c=>`<button data-s="${c[2]}">${c[1]}</button>`).join('')+'<button id="spd">Speed 1×</button>';
  $('chap').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='spd'){const r=[1,1.25,1.5],n=r[(r.indexOf(A.playbackRate)+1)%3];A.playbackRate=n;b.textContent=`Speed ${n}×`;return}
   const go=()=>{A.currentTime=+b.dataset.s};A.readyState?go():(A.addEventListener('loadedmetadata',go,{once:true}),A.load());A.play().catch(()=>{})};
  A.ontimeupdate=()=>{let k=-1;MEDIA.chapters.forEach((c,i)=>{if(A.currentTime>=c[2]-.1)k=i});document.querySelectorAll('#chap [data-s]').forEach((b,i)=>b.setAttribute('aria-pressed',i===k&&!A.paused))}}
 
+[['bA','pA','aud'],['bV','pV','vid']].forEach(([b,q,m],i,a)=>$(b).onclick=()=>{const open=$(q).hidden;a.forEach(([B,Q,M])=>{$(Q).hidden=true;$(B).setAttribute('aria-expanded',false);$(M).pause()});
+ if(open){$(q).hidden=false;$(b).setAttribute('aria-expanded',true);$(m).play().catch(()=>{})}});
+
 /* what I hold */
-$('alloc').innerHTML=[['Today','',[[40,'clay'],[40,'sky'],[20,'c']]],['Target','cash and fixed income together',[[60,'clay'],[10,'gold'],[30,'sky']]],['If prices are favourable','the other 10% not decided',[[90,'clay'],[10,'x']]]]
+$('alloc').innerHTML=[['Today','',[[40,'clay'],[40,'sky'],[20,'c']]],['Target','cash and fixed income together',[[60,'clay'],[10,'gold'],[30,'sky']]]]
  .map(([a,b,p])=>`<div class="row"><div><b>${a}</b><span style="color:var(--mut)">${b}</span></div><div class="bar">${p.map(([v,c])=>`<i style="width:${v}%;background:${{clay:'var(--clay)',sky:'var(--sky)',gold:'var(--gold)',c:'#6f97bd',x:'#dfdccf'}[c]}">${c==='x'?'':v+'%'}</i>`).join('')}</div></div>`).join('');
 
 /* doublings */
-function lanes(){const y=+$('yrs').value,r=+$('rate').value;$('yrsO').textContent=y;$('rateO').textContent=r+'% a year';
- $('lanes').innerHTML=[[15,'my minimum for Wagons'],[20,'my hope for Wagons'],[r,'your rate']].map(([q,n])=>{
+function lanes(){const y=+$('yrs').value;$('yrsO').textContent=y;
+ $('lanes').innerHTML=[[15,'a year'],[20,'a year']].map(([q,n])=>{
   const d=Math.log(2)/Math.log(1+q/100),k=Math.floor(y/d+.001),m=(1+q/100)**y,skip=k>10?3:k>6?2:1,g=k>10?1.2:k>7?1.9:2.6;let h='';
   for(let i=1;i<=k;i++){const z=12+i*g;h+=`<i style="left:${i*d/y*100}%;width:${z}px;height:${z}px"></i>`+((k-i)%skip?'':`<em style="left:${i*d/y*100}%">${(2**i).toLocaleString('en')}×</em>`)}
   return`<div class="lane"><div class="r"><b>${q}%</b>${n}</div><div class="track">${h}</div><div class="x">${m<10?m.toFixed(1):Math.round(m).toLocaleString('en')}×<small>2 to the ${Math.log2(m).toFixed(1)}</small></div></div>`}).join('')}
-$('yrs').oninput=$('rate').oninput=lanes;lanes();
+$('yrs').oninput=lanes;lanes();
 
 /* rows */
 const rows=(el,a,max)=>$(el).innerHTML=a.map(([n,v,c,s])=>`<div class="row"><div><span>${n}</span><b>${s||v+'%'}</b></div><div class="thin"><i style="width:${Math.max(0,v)/max*100}%;background:${c}"></i></div></div>`).join('');
-rows('hold',[['Turkey: Reysas, Gimat, TAV, TAB Gida',27,'var(--clay)'],['Offshore drilling',20,'#a9a699'],['Coal for steel: Warrior, Alpha',17,'#a9a699'],['The Constellation Software family',15,'#a9a699'],['India: Edelweiss, Nuvama',10,'#a9a699'],['Danaos, container ships',5,'#a9a699'],['Kaspi, Kazakhstan and now Turkey',4,'#dba088'],['Everything else, with cash',1,'#a9a699']].map(r=>[...r]),30);
 function net(){const f=+$('inf').value;$('infO').textContent=f+'%';const n=(r,i)=>((1+r/100)/(1+i/100)-1)*100,g=v=>(v<0?'−':'')+Math.abs(v).toFixed(1)+'%';
  rows('net',[['US: 9% return, 3% inflation',n(9,3),'var(--sky)'],[`India: 12% return, ${f}% inflation`,n(12,f),'var(--clay)'],[`India: 15% return, ${f}% inflation`,n(15,f),'var(--clay)']].map(r=>[...r,g(r[1])]),12)}
 $('inf').oninput=net;net();
