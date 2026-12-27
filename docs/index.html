@@ -73,6 +73,14 @@ button:hover{border-color:var(--mut)}button[aria-pressed=true]{background:var(--
 .checks h3{font:600 18px/1.3 Inter,sans-serif;letter-spacing:-.01em;margin:10px 0 10px}
 .checks ul{list-style:none;margin:0;padding:0}.checks li{position:relative;padding:0 0 0 24px;margin:0 0 10px;font-size:15.5px;line-height:1.5}
 .checks li::before{content:"";position:absolute;left:3px;top:5px;width:6px;height:11px;border:solid var(--clay);border-width:0 2px 2px 0;transform:rotate(42deg)}
+/* viewpoints: before and now */
+.vps h3{font:600 14px/1.3 Inter,sans-serif;letter-spacing:0;color:var(--clayd);margin:30px 0 0;padding-bottom:8px;border-bottom:2px solid var(--clay)}
+.vp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.vp small{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}.vp p{margin:0}
+.was p{font:400 18px/1.35 var(--serif);color:var(--mut)}.now{position:relative}.now p{font:400 25px/1.2 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.now::before{content:"";position:absolute;left:-29px;top:29px;width:14px;border-top:2px solid var(--clay)}.now::after{content:"";position:absolute;left:-22px;top:26px;width:6px;height:6px;border:solid var(--clay);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.vp .why{grid-column:1/-1;font-size:15.5px;line-height:1.55;margin-top:4px}
+@media(max-width:560px){.vp{grid-template-columns:minmax(0,1fr)}.now{padding-left:28px}.now::before{left:0}.now::after{left:7px}}
 /* risks: one open box, a row per risk */
 .risks{background:var(--panel);border-radius:12px;padding:4px 22px}
 .rk{display:grid;grid-template-columns:184px minmax(0,1fr);gap:6px 24px;padding:20px 0;border-top:1px solid #d9d6c9}.rk:first-child{border:0}
@@ -81,8 +89,7 @@ button:hover{border-color:var(--mut)}button[aria-pressed=true]{background:var(--
 .rk h3{font:600 16px/1.35 Inter,sans-serif;letter-spacing:-.01em;margin:1px 0 0}.ln{color:var(--clayd);font-size:13.5px;font-weight:600}
 .rk p{font-size:15.5px;line-height:1.55;margin:0 0 10px}.rk p:last-child{margin:0}.vw b{display:block;font-size:13.5px;color:var(--mut);font-weight:600}
 @media(max-width:620px){.risks{padding:4px 16px}.rk{grid-template-columns:minmax(0,1fr)}.rk .box{background:var(--bg);margin-top:12px}}
-#comp .lane{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 0 4px}#comp .track{grid-column:1/-1;grid-row:2;margin-inline:0 14px}#comp .lane .x{font-size:28px}#comp .lane .r b{font-size:20px}
-#comp .track::before{left:0}#lanes{margin-top:8px}.box .fine{font-size:13px;color:var(--mut);line-height:1.45}.box table{margin:2px 0 8px}
+.box .fine{font-size:13px;color:var(--mut);line-height:1.45}.box table{margin:2px 0 8px}
 @media(min-width:760px) and (max-width:1279.9px){.box{max-width:420px}}
 section.s{padding-top:22px;margin-bottom:46px}
 sup{line-height:0}sup a{font:500 12px Inter,sans-serif;text-decoration:none;color:var(--clayd);padding:6px 3px;margin:0 -1px}
@@ -97,13 +104,6 @@ ol.l,ul.l{padding-left:1.25em;margin:0 0 18px}.l li{margin-bottom:14px;padding-l
 .bar i{font-style:normal;display:flex;align-items:center;padding-left:10px;font-size:14px;font-weight:600;color:#fff;overflow:hidden;white-space:nowrap;border-radius:3px;transition:width .5s}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:0 0 16px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--k);margin-right:7px;vertical-align:-1px}
 .thin{height:14px;background:#dfdccf;border-radius:4px;overflow:hidden}.thin i{display:block;height:100%;border-radius:0 4px 4px 0;transition:width .25s}
-/* doublings */
-.lane{display:grid;grid-template-columns:112px minmax(0,1fr) 116px;gap:12px;align-items:center;padding:14px 0;border-top:1px solid #d9d6c9}
-.lane .r{font-size:15px}.lane .r b{display:block;font:400 25px/1.1 var(--serif)}
-.lane .x{text-align:right;font:400 34px/1 var(--serif)}.lane .x small{display:block;font:400 13px/1.3 Inter;color:var(--mut);margin-top:5px}
-.track{position:relative;height:62px;margin-right:16px}.track::before{content:"";position:absolute;left:0;right:0;top:22px;border-top:2px solid #cfccbf}
-.track i{position:absolute;top:22px;border-radius:50%;background:var(--clay);transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--panel)}
-.track em{position:absolute;top:44px;transform:translateX(-50%);font:500 13px Inter;white-space:nowrap}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 30px;margin:18px 0 0}
 label{font-size:15px;display:block}label output{font-weight:600}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--clay);cursor:pointer}
@@ -150,7 +150,7 @@ footer{padding-block:26px 60px;color:var(--mut);font-size:14px}
 .sn .hot{background:var(--clayt);box-shadow:0 0 0 8px var(--clayt);color:var(--ink)}
 .fn li:not(.big){display:none}}
 @media(min-width:1400px){.wrap{max-width:1360px}}
-@media(max-width:760px){.lane{grid-template-columns:minmax(0,1fr) auto}.lane .track{grid-column:1/-1;grid-row:2;margin-inline:10px 16px}.bar i{padding-left:4px;font-size:12.5px}}
+@media(max-width:760px){.bar i{padding-left:4px;font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -225,10 +225,8 @@ footer{padding-block:26px 60px;color:var(--mut);font-size:14px}
       <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="15" r="8"/><path d="M5 42c0-9 6-15 15-15 4 0 7 1 9.500 3M29 38l5 5 10-11"/></svg><h3>Management quality</h3>
         <ul><li>Investing is his passion, and he cares deeply about other people's money.</li><li>He knows the business models and the people who run them, in some cases better than the founders do.</li><li>He has close access to the CEOs of his largest holdings.</li><li>He looks for asymmetric bets: a small loss if he is wrong, a large gain if he is right.</li></ul></div>
       <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 5v38h38"/><path d="M11 36l30-9" stroke-dasharray="3 4"/><path d="M11 34l10-9 7 4L41 10M32 10h9v9"/></svg><h3>Outperformance over the index</h3>
-        <ul><li>This is alpha: the return above the market average.</li><li>Outside quant funds, I place Mohnish in the top 1% of active managers in India and the US.</li><li>I expect Wagons to compound at 15% a year or more.</li><li>Over twenty years, I would be disappointed with less than 20% a year.</li></ul></div>
+        <ul><li>This is alpha: the return above the market average.</li><li>Outside quant funds, I place Mohnish in the top 1% of active managers in India and the US.</li><li>I expect Wagons to compound at 15% a year or more. In twenty years, that is 16 times your money.</li><li>Over twenty years, I would be disappointed with less than 20% a year.</li></ul></div>
     </div>
-    <aside class="box" id="comp"><h4>The impact of compounding</h4><p>How many times your money grows. Each dot is one doubling.</p><div id="lanes"></div>
-      <label for="yrs">Years invested: <output id="yrsO"></output><input type="range" id="yrs" min="5" max="40" value="20"></label><p class="fine">At 15% a year, money doubles about every five years. At 20%, every 3.8 years. Before tax.</p></aside>
   </section>
 
   <section class="s" id="risks" data-t="What Wagons investors should know">
@@ -253,15 +251,19 @@ footer{padding-block:26px 60px;color:var(--mut);font-size:14px}
 
   <section class="s" id="learned" data-t="The viewpoints I changed in 2026">
     <h2>The viewpoints I changed in 2026</h2>
-    <ol class="l">
-      <li><b>AI spending could raise index returns.</b> I was late to see this. The usual rule is about 10% a year for the S&amp;P 500. Heavy AI spending and faster adoption could lift that to 12% to 15% for a while, with the top ten companies doing most of the work. More on Day 2.</li>
-      <li><b>US markets stay attractive.</b> US debt is a weakness, so I looked to Europe and emerging markets. Moving money there is easy, but the yields may be lower after inflation and currency. I expected Europe to answer MAGA with its own push for innovation and investment. Instead, Europe, India, Brazil and Turkey showed me again how weak the socialist approach is.</li>
-      <li><b>I plan to start investing in AI stocks.</b> I have stayed out of them until now. AI is changing society and business at the root, so relying on the index alone is no longer enough for me. I will start with 1% of my assets and may grow it to 10% in two to three years, if the market allows. I expect it to match or beat Wagons. Held long enough to pass on, it could become a 100-bagger.</li>
-      <li><b>My definition of long term changes with age.</b> At 80, long term means passing wealth on. So which part of my portfolio will have compounded enough to spend when I am 60? That is now a key question for me.</li>
-      <li><b>AI expectations also hurt my fixed income funds.</b> I underestimated this one. Everyone expects high returns from AI, and I believe that has pushed interest rates up. PDI is down about 24% this year. I expect this to correct in two years as US rates come down.<sup><a href="#n-fed" id="r-fed">11</a></sup></li>
-      <li><b>AI is changing how fast businesses grow and how long they last.</b> That affects how I value them. More on Day 2.</li>
-      <li><b>AI can expand my circle of competence.</b> I am building three tools. The first is a wiki of Mohnish's investments and thinking, drawn from his investor letters and YouTube videos, and it is in beta. The second is an agent that automates most of the steps in valuing a stock. The third is a research agent that teaches me the economics of AI. I will share more as they grow.</li>
-    </ol>
+    <p>Seven of my views changed this year. AI is behind five of them.</p>
+    <div class="vps">
+      <h3>Markets</h3>
+      <div class="vp"><div class="was"><small>I used to think</small><p>The S&amp;P 500 returns about 10% a year.</p></div><div class="now"><small>Now I think</small><p>AI could lift that to 12% to 15% for a while.</p></div><p class="why">I was late to see this. Heavy AI spending and faster adoption are the reason, with the top ten companies doing most of the work. More on Day 2.</p></div>
+      <div class="vp"><div class="was"><small>I used to think</small><p>US debt is a reason to move money abroad.</p></div><div class="now"><small>Now I think</small><p>US markets stay attractive.</p></div><p class="why">Moving money to Europe or emerging markets is easy, but the yields may be lower after inflation and currency. I expected Europe to answer MAGA with its own push for innovation and investment. Instead, Europe, India, Brazil and Turkey showed me again how weak the socialist approach is.</p></div>
+      <div class="vp"><div class="was"><small>I used to think</small><p>AI mostly affects stocks.</p></div><div class="now"><small>Now I think</small><p>AI affects my fixed income too.</p></div><p class="why">I underestimated this one. Everyone expects high returns from AI, and I believe that has pushed interest rates up. PDI is down about 24% this year. I expect this to correct in two years as US rates come down.<sup><a href="#n-fed" id="r-fed">11</a></sup></p></div>
+      <h3>My portfolio</h3>
+      <div class="vp"><div class="was"><small>I used to think</small><p>I can stay out of AI stocks.</p></div><div class="now"><small>Now I think</small><p>I will start with 1% of my assets.</p></div><p class="why">AI is changing society and business at the root, so I am moving beyond the index alone. The 1% may grow to 10% in two to three years, if the market allows. I expect it to match or beat Wagons. Held long enough to pass on, it could become a 100-bagger.</p></div>
+      <div class="vp"><div class="was"><small>I used to think</small><p>Long term is one distant date.</p></div><div class="now"><small>Now I think</small><p>Long term is two dates: 60 to spend, 80 to pass on.</p></div><p class="why">Which part of my portfolio will have compounded enough to spend when I am 60? That is now a key question for me.</p></div>
+      <h3>Businesses and skills</h3>
+      <div class="vp"><div class="was"><small>I used to think</small><p>A good business grows at a steady pace for decades.</p></div><div class="now"><small>Now I think</small><p>AI is changing how fast it grows and how long it lasts.</p></div><p class="why">That affects how I value every company. More on Day 2.</p></div>
+      <div class="vp"><div class="was"><small>I used to think</small><p>My circle of competence grows slowly.</p></div><div class="now"><small>Now I think</small><p>AI can expand it faster.</p></div><p class="why">I am building three tools: a wiki of Mohnish's investments and thinking from his letters and YouTube videos, now in beta; an agent that automates most of the steps in valuing a stock; and a research agent that teaches me the economics of AI.</p></div>
+    </div>
   </section>
 
   <section class="s" id="outlook" data-t="The conditions I am preparing for in 2027">
@@ -387,14 +389,6 @@ if(window.MEDIA){$('alen').textContent=mm(MEDIA.audio);$('vlen').textContent=mm(
 /* what I hold */
 $('alloc').innerHTML=[['Today','',[[40,'clay'],[40,'sky'],[20,'c']]],['Target','cash and fixed income together',[[60,'clay'],[10,'gold'],[30,'sky']]]]
  .map(([a,b,p])=>`<div class="row"><div><b>${a}</b><span style="color:var(--mut)">${b}</span></div><div class="bar">${p.map(([v,c])=>`<i style="width:${v}%;background:${{clay:'var(--clay)',sky:'var(--sky)',gold:'var(--gold)',c:'#6f97bd',x:'#dfdccf'}[c]}">${c==='x'?'':v+'%'}</i>`).join('')}</div></div>`).join('');
-
-/* doublings */
-function lanes(){const y=+$('yrs').value;$('yrsO').textContent=y;
- $('lanes').innerHTML=[[15,'a year'],[20,'a year']].map(([q,n])=>{
-  const d=Math.log(2)/Math.log(1+q/100),k=Math.floor(y/d+.001),m=(1+q/100)**y,skip=k>10?3:k>6?2:1,g=k>10?1.2:k>7?1.9:2.6;let h='';
-  for(let i=1;i<=k;i++){const z=12+i*g;h+=`<i style="left:${i*d/y*100}%;width:${z}px;height:${z}px"></i>`+((k-i)%skip?'':`<em style="left:${i*d/y*100}%">${(2**i).toLocaleString('en')}×</em>`)}
-  return`<div class="lane"><div class="r"><b>${q}%</b>${n}</div><div class="track">${h}</div><div class="x">${m<10?m.toFixed(1):Math.round(m).toLocaleString('en')}×<small>2 to the ${Math.log2(m).toFixed(1)}</small></div></div>`}).join('')}
-$('yrs').oninput=lanes;lanes();
 
 /* rows */
 const rows=(el,a,max)=>$(el).innerHTML=a.map(([n,v,c,s])=>`<div class="row"><div><span>${n}</span><b>${s||v+'%'}</b></div><div class="thin"><i style="width:${Math.max(0,v)/max*100}%;background:${c}"></i></div></div>`).join('');
