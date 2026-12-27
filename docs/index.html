@@ -73,6 +73,11 @@ button:hover{border-color:var(--mut)}button[aria-pressed=true]{background:var(--
 .checks h3{font:600 18px/1.3 Inter,sans-serif;letter-spacing:-.01em;margin:10px 0 10px}
 .checks ul{list-style:none;margin:0;padding:0}.checks li{position:relative;padding:0 0 0 24px;margin:0 0 10px;font-size:15.5px;line-height:1.5}
 .checks li::before{content:"";position:absolute;left:3px;top:5px;width:6px;height:11px;border:solid var(--clay);border-width:0 2px 2px 0;transform:rotate(42deg)}
+/* short and full read: one switch, set on <html> */
+.brief{display:none}.short .brief{display:revert}.short .more{display:none!important}
+.short .vp{padding:14px 0}.short .rk{padding:14px 0}
+.seg{flex:0 0 auto!important;display:flex;margin:0 10px 0 0!important}.seg button{font-weight:600;border-radius:0}.seg button span{font-weight:400;opacity:.75}.seg button:first-child{border-radius:22px 0 0 22px;padding-left:18px}.seg button:last-child{border-radius:0 22px 22px 0;padding-right:18px;border-left:0}
+@media(max-width:560px){.seg{flex:1 0 100%!important}.seg button{flex:1}}
 /* viewpoints: before and now */
 .vps h3{font:600 14px/1.3 Inter,sans-serif;letter-spacing:0;color:var(--clayd);margin:30px 0 0;padding-bottom:8px;border-bottom:2px solid var(--clay)}
 .vp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;padding:20px 0;border-bottom:1px solid var(--rule)}
@@ -176,11 +181,12 @@ footer{padding-block:26px 60px;color:var(--mut);font-size:14px}
     <p class="lede two">This note covers my asset allocation and the principles behind it, and my checklist for choosing investments. It also covers what I think investors in the Wagons fund should know, including the risks, and the viewpoints I changed in 2026.</p>
     <p class="by">Madhu, December 27, 2026</p>
     <div class="media">
+      <div class="seg" role="group" aria-label="Length"><button id="bS" aria-pressed="true">Short read <span id="sm"></span></button><button id="bF" aria-pressed="false">Full read <span id="fm"></span></button></div>
       <button id="bA" aria-expanded="false" aria-controls="pA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg>Listen <span id="alen"></span></button>
       <button id="bV" aria-expanded="false" aria-controls="pV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch <span id="vlen"></span></button>
       <div id="pA" hidden><audio id="aud" controls preload="none" src="media/day-1.mp3"></audio><div class="chap" id="chap" aria-label="Jump to a chapter"></div></div>
       <div id="pV" hidden><video id="vid" controls playsinline preload="none" poster="media/day-1.jpg" src="media/day-1.mp4"><track kind="captions" srclang="en" label="English" src="media/day-1.vtt"></video></div>
-      <p class="small">Both were recorded from the first draft, in a computer-generated voice. New versions will follow.</p>
+      <p class="small">The audio and video were recorded from the first draft, in a computer-generated voice. New versions will follow.</p>
     </div>
   </div>
 
@@ -204,18 +210,20 @@ footer{padding-block:26px 60px;color:var(--mut);font-size:14px}
 
   <section class="s" id="principles" data-t="The principles behind my asset allocation">
     <h2>The principles behind my asset allocation</h2>
-    <p>Two principles drive my asset allocation. The first explains how much I keep in cash. The second explains why I prefer US equities.</p>
+    <p class="more">Two principles drive my asset allocation. The first explains how much I keep in cash. The second explains why I prefer US equities.</p>
     <h3 id="liquidity">1. Keep enough liquidity for rainy days</h3>
-    <p>If I could not find work for more than five years, I want life to go on comfortably. That is the first job of my cash. AI makes life harder to predict in the near to medium term, so I want this reserve in place before I take more risk with the rest.</p>
-    <aside class="box"><h4>Insurance</h4><p>Over the long term, I want to need less insurance and pay less for it. Health insurance is the exception. Healthcare costs are rising at double-digit rates, and it is hard to find another investment that keeps up.</p></aside>
+    <p class="brief">I want enough cash to live comfortably for more than five years without work.</p>
+    <p class="more">If I could not find work for more than five years, I want life to go on comfortably. That is the first job of my cash. AI makes life harder to predict in the near to medium term, so I want this reserve in place before I take more risk with the rest.</p>
+    <aside class="box more"><h4>Insurance</h4><p>Over the long term, I want to need less insurance and pay less for it. Health insurance is the exception. Healthcare costs are rising at double-digit rates, and it is hard to find another investment that keeps up.</p></aside>
     <h3 id="after-inflation">2. Measure growth after inflation</h3>
-    <p>Money that is not in reserve has to grow faster than my cost of living. The S&amp;P 500 has returned about 9% a year over the long term. After 3% inflation, roughly 6% is left. The Nifty has returned about 12%. After 6% inflation, a little under 6% is left.<sup><a href="#n-inf" id="r-inf">2</a></sup></p>
-    <p>So the two are about equal before currency. The rupee has also lost close to 4% a year against the dollar for twenty years. That is why I believe US equities will compound faster than India, or any other emerging market.</p>
-    <aside class="box"><h4>Position your career and assets where growth outpaces inflation</h4><p>In my career, that means choosing the right industry and type of job over a steady climb up the promotion ladder. Some skills lose value over time, so the industry matters even more. The same rule guides my investing. Of everything in my life, this is the factor I can control most.</p></aside>
+    <p class="brief">After inflation, US and Indian equities both leave a little under 6% a year. The falling rupee then puts the US ahead.</p>
+    <p class="more">Money that is not in reserve has to grow faster than my cost of living. The S&amp;P 500 has returned about 9% a year over the long term. After 3% inflation, roughly 6% is left. The Nifty has returned about 12%. After 6% inflation, a little under 6% is left.<sup><a href="#n-inf" id="r-inf">2</a></sup></p>
+    <p class="more">So the two are about equal before currency. The rupee has also lost close to 4% a year against the dollar for twenty years. That is why I believe US equities will compound faster than India, or any other emerging market.</p>
+    <aside class="box"><h4>Position your career and assets where growth outpaces inflation</h4><p class="brief">Choose the right industry and type of job over a steady climb up the promotion ladder.</p><p class="more">In my career, that means choosing the right industry and type of job over a steady climb up the promotion ladder. Some skills lose value over time, so the industry matters even more. The same rule guides my investing. Of everything in my life, this is the factor I can control most.</p></aside>
     <figure><div class="fig"><h3>Net growth per year, after inflation</h3>
       <div id="net"></div>
       <div class="ctl"><label for="inf">Inflation your family feels in India: <output id="infO"></output><input type="range" id="inf" min="3" max="16" step="0.5" value="10"></label></div></div>
-      <figcaption>India's official rate was 6.2% in November 2026. If your phone, insurance and healthcare bills rise faster than that, your own rate is higher.</figcaption></figure>
+      <figcaption class="more">India's official rate was 6.2% in November 2026. If your phone, insurance and healthcare bills rise faster than that, your own rate is higher.</figcaption></figure>
   </section>
 
   <section class="s" id="checklist" data-t="My checklist for choosing investments">
@@ -223,9 +231,9 @@ footer{padding-block:26px 60px;color:var(--mut);font-size:14px}
     <p>I look for two things. In a fund, both depend on the portfolio manager. This is how I apply them to the Wagons fund and Mohnish Pabrai.</p>
     <div class="checks">
       <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="15" r="8"/><path d="M5 42c0-9 6-15 15-15 4 0 7 1 9.500 3M29 38l5 5 10-11"/></svg><h3>Management quality</h3>
-        <ul><li>Investing is his passion, and he cares deeply about other people's money.</li><li>He knows the business models and the people who run them, in some cases better than the founders do.</li><li>He has close access to the CEOs of his largest holdings.</li><li>He looks for asymmetric bets: a small loss if he is wrong, a large gain if he is right.</li></ul></div>
+        <ul><li>Investing is his passion, and he cares deeply about other people's money.</li><li class="more">He knows the business models and the people who run them, in some cases better than the founders do.</li><li class="more">He has close access to the CEOs of his largest holdings.</li><li>He looks for asymmetric bets: a small loss if he is wrong, a large gain if he is right.</li></ul></div>
       <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 5v38h38"/><path d="M11 36l30-9" stroke-dasharray="3 4"/><path d="M11 34l10-9 7 4L41 10M32 10h9v9"/></svg><h3>Outperformance over the index</h3>
-        <ul><li>This is alpha: the return above the market average.</li><li>Outside quant funds, I place Mohnish in the top 1% of active managers in India and the US.</li><li>I expect Wagons to compound at 15% a year or more. In twenty years, that is 16 times your money.</li><li>Over twenty years, I would be disappointed with less than 20% a year.</li></ul></div>
+        <ul><li>This is alpha: the return above the market average.</li><li class="more">Outside quant funds, I place Mohnish in the top 1% of active managers in India and the US.</li><li>I expect Wagons to compound at 15% a year or more. In twenty years, that is 16 times your money.</li><li class="more">Over twenty years, I would be disappointed with less than 20% a year.</li></ul></div>
     </div>
   </section>
 
@@ -234,18 +242,18 @@ footer{padding-block:26px 60px;color:var(--mut);font-size:14px}
     <p>You have heard me praise Wagons many times. If you own it, these are six risks to understand.</p>
     <div class="risks">
       <div class="rk"><div><span class="no">1</span><h3 id="risk-mohnish">Mohnish Pabrai is a single point of failure</h3><span class="ln">Key person</span></div>
-        <div><p>The prospectus says that without him, the fund would have to liquidate.<sup><a href="#n-key" id="r-key">3</a></sup> He is 62, and he is not handing the fund to his daughter.</p><p class="vw"><b>My view</b>It is a little sad, and I respect the decision. Whoever invested in this fund invested in Mohnish, because he earned that trust himself. Our job is to learn his principles while we can.</p>
-        <aside class="box"><h4>Monsoon Pabrai</h4><p>His daughter has already shown herself to be a wise investor. I will keep following her portfolio, and I may make it part of mine.</p></aside></div></div>
+        <div><p class="brief">Without him, the fund would have to liquidate.</p><div class="more"><p>The prospectus says that without him, the fund would have to liquidate.<sup><a href="#n-key" id="r-key">3</a></sup> He is 62, and he is not handing the fund to his daughter.</p><p class="vw"><b>My view</b>It is a little sad, and I respect the decision. Whoever invested in this fund invested in Mohnish, because he earned that trust himself. My job is to learn his principles while I can.</p>
+        <aside class="box"><h4>Monsoon Pabrai</h4><p>His daughter has already shown herself to be a wise investor. I will keep following her portfolio, and I may make it part of mine.</p></aside></div></div></div>
       <div class="rk"><div><span class="no">2</span><h3 id="risk-turkey">27% of the portfolio is in Turkish companies</h3><span class="ln">Country</span></div>
-        <div><p>Politics and poor economic policy, which I also see in India, have kept inflation near 30%. The lira has lost about 42% against the dollar in three years.<sup><a href="#n-tur" id="r-tur">4</a></sup> Four companies make up this part of the fund.<sup><a href="#n-hold" id="r-hold">5</a></sup></p><p class="vw"><b>My view</b>Turkey is going through one of its hardest periods. Gimat is also an interesting Turkey bet. It wants to become the Costco of Turkey and has two stores today. If it can grow across the country, it could be a gold mine for Wagons.<sup><a href="#n-gim" id="r-gim">6</a></sup></p></div></div>
+        <div><p class="brief">Inflation is near 30%, and the lira has lost about 42% against the dollar in three years.</p><div class="more"><p>Politics and poor economic policy, which I also see in India, have kept inflation near 30%. The lira has lost about 42% against the dollar in three years.<sup><a href="#n-tur" id="r-tur">4</a></sup> Four companies make up this part of the fund.<sup><a href="#n-hold" id="r-hold">5</a></sup></p><p class="vw"><b>My view</b>Turkey is going through one of its hardest periods. Gimat is also an interesting Turkey bet. It wants to become the Costco of Turkey and has two stores today. If it can grow across the country, it could be a gold mine for Wagons.<sup><a href="#n-gim" id="r-gim">6</a></sup></p></div></div></div>
       <div class="rk"><div><span class="no">3</span><h3 id="risk-tav">TAV Airports is growing slower than I expected</h3><span class="ln">Growth</span></div>
-        <div><p>The war in the Middle East and a slower European economy have held it back.<sup><a href="#n-tav" id="r-tav">7</a></sup></p><p class="vw"><b>My view</b>I expect growth to pick up in the later part of 2027, and TAV to still be a compounder by 2030.</p></div></div>
+        <div><p class="brief">I expect growth to pick up in the later part of 2027.</p><div class="more"><p>The war in the Middle East and a slower European economy have held it back.<sup><a href="#n-tav" id="r-tav">7</a></sup></p><p class="vw"><b>My view</b>I expect growth to pick up in the later part of 2027, and TAV to still be a compounder by 2030.</p></div></div></div>
       <div class="rk"><div><span class="no">4</span><h3 id="risk-kaspi">Kaspi needs its Hepsiburada acquisition in Turkey to succeed</h3><span class="ln">Execution</span></div>
-        <div><p>The Turkish economy is weak, and what makes a super app work in Kazakhstan may not work there.<sup><a href="#n-kas" id="r-kas">8</a></sup></p><p class="vw"><b>My view</b>This looks like the golden opportunity Mohnish found in 2026. It could return 5 to 20 times, or 50 times and more. I expect at least 12% to 15% a year over five years, which is close to doubling.</p></div></div>
+        <div><p class="brief">What makes a super app work in Kazakhstan may not work in Turkey.</p><div class="more"><p>The Turkish economy is weak, and what makes a super app work in Kazakhstan may not work there.<sup><a href="#n-kas" id="r-kas">8</a></sup></p><p class="vw"><b>My view</b>This looks like the golden opportunity Mohnish found in 2026. It could return 5 to 20 times, or 50 times and more. I expect at least 12% to 15% a year over five years, which is close to doubling.</p></div></div></div>
       <div class="rk"><div><span class="no">5</span><h3 id="risk-coal">Coal is 17% of the portfolio, led by Warrior Met Coal</h3><span class="ln">Sector</span></div>
-        <div><p>Warrior is now the largest holding, at 12.4%. Alpha Metallurgical is 4.8%, down from 5.9% a year ago.<sup><a href="#n-coal" id="r-coal">9</a></sup></p><p class="vw"><b>My view</b>Warrior can make money even when the coal industry is in a downturn.</p></div></div>
+        <div><p class="brief">Warrior can make money even when the coal industry is in a downturn.</p><div class="more"><p>Warrior is now the largest holding, at 12.4%. Alpha Metallurgical is 4.8%, down from 5.9% a year ago.<sup><a href="#n-coal" id="r-coal">9</a></sup></p><p class="vw"><b>My view</b>Warrior can make money even when the coal industry is in a downturn.</p></div></div></div>
       <div class="rk"><div><span class="no">6</span><h3 id="risk-discount">The market may undervalue Wagons, as it does conglomerates</h3><span class="ln">Valuation</span></div>
-        <div><p>Investors cannot easily tell which holdings will work, which will not and what growth to price in. Companies with many unrelated businesses often sell for less than the parts are worth. This is called the conglomerate discount.<sup><a href="#n-pre" id="r-pre">10</a></sup></p><p class="vw"><b>My view</b>The price may be flat or slow in 2027. My buying range is $10 to $12. Wagons closed at $13.86 on December 24, so it would need to fall about 13% to reach the top of that range.</p></div></div>
+        <div><p class="brief">Investors struggle to price such a mix. My buying range is $10 to $12.</p><div class="more"><p>Investors cannot easily tell which holdings will work, which will not and what growth to price in. Companies with many unrelated businesses often sell for less than the parts are worth. This is called the conglomerate discount.<sup><a href="#n-pre" id="r-pre">10</a></sup></p><p class="vw"><b>My view</b>The price may be flat or slow in 2027. My buying range is $10 to $12. Wagons closed at $13.86 on December 24, so it would need to fall about 13% to reach the top of that range.</p></div></div></div>
     </div>
   </section>
 
@@ -254,39 +262,39 @@ footer{padding-block:26px 60px;color:var(--mut);font-size:14px}
     <p>Seven of my views changed this year. AI is behind five of them.</p>
     <div class="vps">
       <h3>Markets</h3>
-      <div class="vp"><div class="was"><small>I used to think</small><p>The S&amp;P 500 returns about 10% a year.</p></div><div class="now"><small>Now I think</small><p>AI could lift that to 12% to 15% for a while.</p></div><p class="why">I was late to see this. Heavy AI spending and faster adoption are the reason, with the top ten companies doing most of the work. More on Day 2.</p></div>
-      <div class="vp"><div class="was"><small>I used to think</small><p>US debt is a reason to move money abroad.</p></div><div class="now"><small>Now I think</small><p>US markets stay attractive.</p></div><p class="why">Moving money to Europe or emerging markets is easy, but the yields may be lower after inflation and currency. I expected Europe to answer MAGA with its own push for innovation and investment. Instead, Europe, India, Brazil and Turkey showed me again how weak the socialist approach is.</p></div>
-      <div class="vp"><div class="was"><small>I used to think</small><p>AI mostly affects stocks.</p></div><div class="now"><small>Now I think</small><p>AI affects my fixed income too.</p></div><p class="why">I underestimated this one. Everyone expects high returns from AI, and I believe that has pushed interest rates up. PDI is down about 24% this year. I expect this to correct in two years as US rates come down.<sup><a href="#n-fed" id="r-fed">11</a></sup></p></div>
+      <div class="vp"><div class="was"><small>I used to think</small><p>The S&amp;P 500 returns about 10% a year.</p></div><div class="now"><small>Now I think</small><p>AI could lift that to 12% to 15% for a while.</p></div><p class="why more">I was late to see this. Heavy AI spending and faster adoption are the reason, with the top ten companies doing most of the work. More on Day 2.</p></div>
+      <div class="vp"><div class="was"><small>I used to think</small><p>US debt is a reason to move money abroad.</p></div><div class="now"><small>Now I think</small><p>US markets stay attractive.</p></div><p class="why more">Moving money to Europe or emerging markets is easy, but the yields may be lower after inflation and currency. I expected Europe to answer MAGA with its own push for innovation and investment. Instead, Europe, India, Brazil and Turkey showed me again how weak the socialist approach is.</p></div>
+      <div class="vp"><div class="was"><small>I used to think</small><p>AI mostly affects stocks.</p></div><div class="now"><small>Now I think</small><p>AI affects my fixed income too.</p></div><p class="why more">I underestimated this one. Everyone expects high returns from AI, and I believe that has pushed interest rates up. PDI is down about 24% this year. I expect this to correct in two years as US rates come down.<sup><a href="#n-fed" id="r-fed">11</a></sup></p></div>
       <h3>My portfolio</h3>
-      <div class="vp"><div class="was"><small>I used to think</small><p>I can stay out of AI stocks.</p></div><div class="now"><small>Now I think</small><p>I will start with 1% of my assets.</p></div><p class="why">AI is changing society and business at the root, so I am moving beyond the index alone. The 1% may grow to 10% in two to three years, if the market allows. I expect it to match or beat Wagons. Held long enough to pass on, it could become a 100-bagger.</p></div>
-      <div class="vp"><div class="was"><small>I used to think</small><p>Long term is one distant date.</p></div><div class="now"><small>Now I think</small><p>Long term is two dates: 60 to spend, 80 to pass on.</p></div><p class="why">Which part of my portfolio will have compounded enough to spend when I am 60? That is now a key question for me.</p></div>
+      <div class="vp"><div class="was"><small>I used to think</small><p>I can stay out of AI stocks.</p></div><div class="now"><small>Now I think</small><p>I will start with 1% of my assets.</p></div><p class="why more">AI is changing society and business at the root, so I am moving beyond the index alone. The 1% may grow to 10% in two to three years, if the market allows. I expect it to match or beat Wagons. Held long enough to pass on, it could become a 100-bagger.</p></div>
+      <div class="vp"><div class="was"><small>I used to think</small><p>Long term is one distant date.</p></div><div class="now"><small>Now I think</small><p>Long term is two dates: 60 to spend, 80 to pass on.</p></div><p class="why more">Which part of my portfolio will have compounded enough to spend when I am 60? That is now a key question for me.</p></div>
       <h3>Businesses and skills</h3>
-      <div class="vp"><div class="was"><small>I used to think</small><p>A good business grows at a steady pace for decades.</p></div><div class="now"><small>Now I think</small><p>AI is changing how fast it grows and how long it lasts.</p></div><p class="why">That affects how I value every company. More on Day 2.</p></div>
-      <div class="vp"><div class="was"><small>I used to think</small><p>My circle of competence grows slowly.</p></div><div class="now"><small>Now I think</small><p>AI can expand it faster.</p></div><p class="why">I am building three tools: a wiki of Mohnish's investments and thinking from his letters and YouTube videos, now in beta; an agent that automates most of the steps in valuing a stock; and a research agent that teaches me the economics of AI.</p></div>
+      <div class="vp"><div class="was"><small>I used to think</small><p>A good business grows at a steady pace for decades.</p></div><div class="now"><small>Now I think</small><p>AI is changing how fast it grows and how long it lasts.</p></div><p class="why more">That affects how I value every company. More on Day 2.</p></div>
+      <div class="vp"><div class="was"><small>I used to think</small><p>My circle of competence grows slowly.</p></div><div class="now"><small>Now I think</small><p>AI can expand it faster.</p></div><p class="why more">I am building three tools: a wiki of Mohnish's investments and thinking from his letters and YouTube videos, now in beta; an agent that automates most of the steps in valuing a stock; and a research agent that teaches me the economics of AI.</p></div>
     </div>
   </section>
 
   <section class="s" id="outlook" data-t="The conditions I am preparing for in 2027">
     <h2>The conditions I am preparing for in 2027</h2>
-    <p>I am planning for three conditions, in the US, in India and in my own behaviour.</p>
+    <p>I am planning for three conditions.</p>
     <aside class="box"><h4>Annual growth, last three years</h4><table><tr><th>Year</th><th>S&amp;P 500</th><th>Nifty 50</th></tr><tr><td>2024</td><td>23.3%</td><td>8.8%</td></tr><tr><td>2025</td><td>16.4%</td><td>10.5%</td></tr><tr><td>2026</td><td>8.6%</td><td>−3.3%</td></tr></table><p class="fine">Index level only, without dividends. Nifty is in rupees. 2026 is to December 24. Yahoo Finance.</p></aside>
     <ol class="l">
-      <li><b>A volatile market.</b> AI will drive large swings, up and down. A 20% to 30% fall in the S&amp;P 500 would not surprise me, even if it lasts only a short time. From today's level, that means somewhere between 5,200 and 5,950.<sup><a href="#n-spx" id="r-spx">12</a></sup></li>
-      <li><b>More disappointment in Indian equities.</b> Headlines may say 12% to 15% growth. For a family whose telecom, insurance and healthcare bills rise at double-digit rates, 15% can shrink to less than 5%, or to nothing.</li>
-      <li><b>Buying when the market is down.</b> I will keep working on how quickly and calmly I can buy the right companies on those days.</li>
+      <li><b>A volatile market.</b> <span class="brief">A 20% to 30% fall in the S&amp;P 500 would not surprise me.</span><span class="more">AI will drive large swings, up and down. A 20% to 30% fall in the S&amp;P 500 would not surprise me, even if it lasts only a short time. From today's level, that means somewhere between 5,200 and 5,950.<sup><a href="#n-spx" id="r-spx">12</a></sup></span></li>
+      <li><b>More disappointment in Indian equities.</b> <span class="brief">When family bills rise at double-digit rates, a 15% return can shrink to almost nothing.</span><span class="more">Headlines may say 12% to 15% growth. For a family whose telecom, insurance and healthcare bills rise at double-digit rates, 15% can shrink to less than 5%, or to nothing.</span></li>
+      <li><b>Buying when the market is down.</b> <span class="brief">I am working on doing it quickly and calmly.</span><span class="more">I will keep working on how quickly and calmly I can buy the right companies on those days.</span></li>
     </ol>
   </section>
 
   <section class="s" id="crypto" data-t="Bitcoin and Ether">
     <h2>For those of you invested or interested in Bitcoin and Ether</h2>
     <p>I own neither. This is how I see them.</p>
-    <p><b>Bitcoin.</b> People worry about what AI could do to cryptography, and I think that has weighed on the price.<sup><a href="#n-btc" id="r-btc">13</a></sup> I expect the worry to ease in 2027. I still think the AI ecosystem will compound faster than any other asset.</p>
-    <p><b>Ether.</b> It should get some of the same relief. Turning real assets into digital tokens is a trend that will continue, and Ether will benefit. I expect the businesses that use tokens to gain more than Ether itself, in the way a gold miner's stock can gain more than a gold coin.</p>
+    <p><b>Bitcoin.</b> <span class="brief">I expect the worry about AI and cryptography to ease in 2027.</span><span class="more">People worry about what AI could do to cryptography, and I think that has weighed on the price.<sup><a href="#n-btc" id="r-btc">13</a></sup> I expect the worry to ease in 2027. I still think the AI ecosystem will compound faster than any other asset.</span></p>
+    <p><b>Ether.</b> <span class="brief">Turning real assets into digital tokens will help it. The businesses that use tokens may gain more.</span><span class="more">It should get some of the same relief. Turning real assets into digital tokens is a trend that will continue, and Ether will benefit. I expect the businesses that use tokens to gain more than Ether itself, in the way a gold miner's stock can gain more than a gold coin.</span></p>
   </section>
   </div>
 <div class="col fn" id="footnotes" data-t="Footnotes and charts"><h2>Footnotes and charts</h2>
 <ol>
-<li id="n-pdi"><div><p>PDI is the PIMCO Dynamic Income Fund. It borrows money to raise its income, so its price moves far more than cash does. It closed at $13.51 on December 24, 2026, down from $17.71 at the end of 2025. It paid about $2.65 a share over the last twelve months, a yield of 19.6% on that price. Counting those payments, the loss for the year was about 9%. <a class="back" href="#r-pdi" aria-label="Back to text">↩</a></p></div></li>
+<li id="n-pdi"><div><p>PDI is the PIMCO Dynamic Income Fund. It borrows money to raise its income, so its price moves far more than cash does. It closed at $13.51 on December 24, 2026, down from $17.71 at the end of 2025. It paid about $2.65 a share over the last twelve months, a yield of 19.6% on that price. I expect its net asset value (NAV) to come back when US interest rates go down, in a year or two. <a class="back" href="#r-pdi" aria-label="Back to text">↩</a></p></div></li>
 <li id="n-inf"><div><p>The 9%, 12%, 3% and 6% are my round long-term figures. After inflation: 1.09 ÷ 1.03 = 5.8% and 1.12 ÷ 1.06 = 5.7%. India's consumer inflation was 6.17% in November 2026. A dollar cost 44 rupees in December 2006 and 93 in December 2026, which is 3.8% a year. <a class="back" href="#r-inf" aria-label="Back to text">↩</a></p></div></li>
 <li id="n-key"><div><p>From the "Key Man Risk" section of the <a href="https://www.sec.gov/Archives/edgar/data/811030/000089418926029843/ck0000811030-20261028.htm">October 2026 prospectus</a>: "In the absence of Mr. Pabrai, the Fund would not be able to continue to operate and would have to liquidate." <a class="back" href="#r-key" aria-label="Back to text">↩</a></p></div></li>
 <li id="n-tur" class="big" data-more="See the chart"><div><p>Yearly inflation peaked at 75.45% in May 2024 and was 30.08% in November 2026. A dollar bought 29.5 lira at the end of 2023 and 50.8 at the end of November 2026.</p>
@@ -336,7 +344,11 @@ const live=n=>DAYS[n-1].live;
 
 /* footnotes as side notes. Every <li id="n-x"> is numbered here and copied beside its reference r-x.
    Notes with class "big" (charts, tables) also stay at the foot of the page. */
-const reveal=e=>{const d=e&&e.closest('details');if(d)d.open=true;return e};
+const full=on=>{document.documentElement.classList.toggle('short',!on);$('bF').setAttribute('aria-pressed',on);$('bS').setAttribute('aria-pressed',!on)};
+$('bS').onclick=()=>full(false);$('bF').onclick=()=>full(true);
+{const mins=()=>Math.max(1,Math.round([...document.querySelectorAll('.main>.open .lede,.main>.col:not(.fn)')].reduce((n,e)=>n+e.innerText.split(/\s+/).length,0)/220))+' min';full(true);$('fm').textContent=mins();full(false);$('sm').textContent=mins()}
+/* a link into hidden detail switches to the full read */
+const reveal=e=>{if(e&&e.closest('.more'))full(true);const d=e&&e.closest('details');if(d)d.open=true;return e};
 const wide=matchMedia('(min-width:1280px)');
 document.querySelectorAll('.main').forEach(m=>{const a=document.createElement('aside');a.className='sn';a.setAttribute('aria-label','Side notes');
   m.querySelectorAll('.fn li').forEach((l,i)=>{l.dataset.n=i+1;const q=$('r-'+l.id.slice(2));if(q)q.textContent=i+1;const d=document.createElement('div'),c=l.querySelector('p').cloneNode(true);c.querySelectorAll('.back').forEach(b=>b.remove());

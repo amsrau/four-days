@@ -13,3 +13,6 @@ One page that grows by a letter a day. The site is the `docs/` folder: plain HTM
 
 ## Remake the audio and video
 `build/` holds the narration text, the video scenes and the two scripts (`voice.py`, then `render.js` and ffmpeg).
+
+## Short and full read
+The page opens in the short read. Mark detail with `class="more"` (full read only) and its one-line version with `class="brief"` (short read only).
