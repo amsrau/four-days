@@ -62,8 +62,8 @@ svg text{font-family:"Source Serif 4",Georgia,serif}
 .row small{display:block;text-align:right;font-size:16px;line-height:1.4;margin-top:4px}
 .pull cite{display:block;font-size:17px;font-style:normal;line-height:1.5;margin-top:10px;color:var(--mut)}.pull cite b{color:var(--ink)}
 /* the five layers of AI */
-.ly{display:grid;grid-template-columns:52px 168px minmax(0,1fr);gap:4px 14px;align-items:center;width:100%;border:1px solid var(--ink);border-bottom:0;padding:12px 14px;cursor:pointer;transition:background .35s,color .35s,transform .7s cubic-bezier(.2,.9,.3,1.1),opacity .5s}
-.ly:last-child{border-bottom:1px solid var(--ink)}
+.ly{display:grid;grid-template-columns:52px 168px minmax(0,1fr);gap:4px 14px;align-items:center;width:100%;border:1px solid var(--ink);border-bottom:0;padding:12px 62px 12px 14px;cursor:pointer;transition:background .35s,color .35s,transform .7s cubic-bezier(.2,.9,.3,1.1),opacity .5s}
+.ly[data-n="1"]{border-bottom:1px solid var(--ink)}
 .ly .n{font-size:44px;line-height:1;font-weight:600}.ly h4{font-size:21px;line-height:1.2;font-weight:600}.ly h4 small{display:block;font-weight:400;font-size:15px;line-height:1.3;margin-top:2px}
 .sy{display:flex;flex-wrap:wrap;gap:5px}
 .sy button{font-size:16px;font-weight:600;letter-spacing:.02em;min-height:34px;padding:0 9px;border-color:currentColor;color:inherit;transition:transform .35s cubic-bezier(.2,.9,.3,1.4),opacity .3s;transition-delay:calc(var(--i)*22ms)}
@@ -72,6 +72,7 @@ svg text{font-family:"Source Serif 4",Georgia,serif}
 .ly.off{opacity:0;transform:translateY(-46px)}.ly.off .sy button{opacity:0;transform:scale(.4)}
 #say{position:sticky;bottom:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;margin:8px 0 0;font-size:18px;line-height:1.35}#say button{flex:none}
 .cake figcaption{margin-top:6px}
+#lys{position:relative}#lens{position:absolute;right:14px;top:0;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .4s}
 /* reasons and matrix */
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:26px 32px;margin:22px 0}
 .two svg{width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -81,6 +82,7 @@ svg text{font-family:"Source Serif 4",Georgia,serif}
 .mx{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin:20px 0}
 .mx>div{padding:20px 20px 22px}.mx>div:nth-child(even){border-left:1px solid var(--ink)}.mx>div:nth-child(n+3){border-top:1px solid var(--ink)}
 .mx h3{font-style:normal;font-weight:600;font-size:25px;line-height:1.16;letter-spacing:-.01em;margin:0 0 8px}.mx p{font-size:16.5px;line-height:1.5;color:#3b3a37;margin:0}
+.mx>div:nth-child(1),.mx>div:nth-child(4){background:var(--ink);color:var(--bg)}.mx>div:nth-child(1) p,.mx>div:nth-child(4) p{color:#dcdacf}.mx>div:nth-child(1) sup a,.mx>div:nth-child(4) sup a{background:rgba(255,255,255,.22)}
 /* edits */
 .ed{border-top:1px solid var(--rule);padding:20px 0 18px}.ed:last-child{border-bottom:1px solid var(--rule)}
 .ed p:first-child{font-size:clamp(23px,3vw,27px);line-height:1.35;margin:0 0 6px;text-wrap:pretty}.ed ins{text-decoration:none;font-weight:600}
@@ -107,7 +109,7 @@ button{font:500 16px/1.2 "Source Serif 4",serif;color:var(--ink);background:none
 .rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px 32px;margin-top:22px}.rel h3{font-style:normal;margin:0 0 8px;font-size:20px}
 .rel ul{list-style:none;margin:0;padding:0}.rel li{padding:7px 0;font-size:16px;line-height:1.4}.rel small{display:block;color:#bdbab0;font-size:14px}
 footer{padding-block:24px 50px;color:var(--mut);font-size:15px;line-height:1.55}footer p{max-width:75ch;margin:0}
-@media(max-width:560px){.ly{grid-template-columns:34px 1fr;padding:12px}.ly .n{font-size:34px}.sy{grid-column:1/-1}.sy button{min-height:38px}.mx{grid-template-columns:1fr}.mx>div:nth-child(even){border-left:0}.mx>div+div{border-top:1px solid var(--ink)}.bar i{font-size:13.5px;padding-left:3px}.bar i span{font-size:13px}.top{padding-top:14px}}
+@media(max-width:560px){.ly{grid-template-columns:34px 1fr;padding:12px}.mx>div:nth-child(3){background:var(--ink);color:var(--bg)}.mx>div:nth-child(3) p{color:#dcdacf}.mx>div:nth-child(4){background:none;color:var(--ink)}.mx>div:nth-child(4) p{color:#3b3a37}.mx>div:nth-child(4) sup a{background:rgba(0,0,0,.08)}.mx>div:nth-child(3) sup a{background:rgba(255,255,255,.22)}.ly .n{font-size:34px}.sy{grid-column:1/-1}.sy button{min-height:38px}.mx{grid-template-columns:1fr}.mx>div:nth-child(even){border-left:0}.mx>div+div{border-top:1px solid var(--ink)}.bar i{font-size:13.5px;padding-left:3px}.bar i span{font-size:13px}.top{padding-top:14px}}
 @media(min-width:1000px){
 .grid{display:grid;grid-template-columns:236px minmax(0,1fr);gap:clamp(40px,6vw,84px)}.toc{display:none}
 .side{display:block;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:clamp(28px,5vw,60px) 4px 24px 0}
@@ -146,8 +148,9 @@ footer{padding-block:24px 50px;color:var(--mut);font-size:15px;line-height:1.55}
     <p>My fixed income is in funds such as PDI.<sup><a href="#n-pdi" id="r-pdi">1</a></sup> My equity target is 80% and I hold 40%. The gap is deliberate. Until prices improve, that money stays in cash and fixed income funds. If prices turn favourable, I am open to taking equities up to 90%.</p>
     <blockquote class="pull">Buying at the right price is as important as the stock I buy.<cite>A principle I follow from <b>Warren Buffett</b>: “Price is what you pay; value is what you get.”</cite></blockquote>
     <h3 id="five-layers">My 1% in AI: listed stocks across the five layers</h3>
-    <figure class="cake" id="cake"><div id="lys"></div><p id="say" aria-live="polite"></p>
-      <figcaption>The listed companies I am studying for the 1%, as a starting point for research. They come from the public filings of one AI-focused fund, Situational Awareness LP, plus Anthropic. The five layers follow Jensen Huang of NVIDIA. The placement of each company is mine.</figcaption></figure>
+    <p><b>I am in the research phase.</b> I am looking for the layer, or layers, where the most economic value will build up. I will shortlist stocks in Q1 2027.</p>
+    <figure class="cake" id="cake"><div id="lys"></div><p id="say"></p>
+      <figcaption>These listed companies are my starting point. They come from the public filings of one AI-focused fund, Situational Awareness LP, plus Anthropic. The five layers follow Jensen Huang of NVIDIA. The placement of each company is mine.</figcaption></figure>
   </section>
 
   <section class="s" id="drivers" data-t="Two key drivers of my allocation">
@@ -307,15 +310,22 @@ const LY=[[5,'Applications','Apps and agents people pay for',''],
 [2,'Chips','Processors, parts and memory','TSM TSMC|INTC Intel|AMD AMD|AVGO Broadcom|MRVL Marvell|CBRS Cerebras|ASML ASML|ONTO Onto Innovation|STM STMicroelectronics|TSEM Tower Semiconductor|VSH Vishay|LITE Lumentum|COHR Coherent|GLW Corning|MU Micron|SNDK Sandisk|WDC Western Digital|STX Seagate'],
 [1,'Energy','Power for the data centres','VST Vistra|CEG Constellation|TLN Talen|EQT EQT|BE Bloom Energy|TE T1 Energy|BW Babcock & Wilcox|PSIX Power Solutions|SEI Solaris Energy|PUMP ProPetro|LBRT Liberty Energy']].map(([n,t,d,l])=>({n,t,d,l:l?l.split('|').map(x=>[x.slice(0,x.indexOf(' ')),x.slice(x.indexOf(' ')+1)]):[]}));
 $('lys').innerHTML=LY.map(y=>`<div class="ly" data-n="${y.n}"><span class="n">${y.n}</span><h4>${y.t}<small>${y.d}</small></h4><div class="sy">${y.l.map(([s,c],i)=>`<button style="--i:${i}" data-c="${c}" title="${c}">${s}</button>`).join('')||'<em>No listed company on my list yet</em>'}</div></div>`).join('');
-{const R=[...document.querySelectorAll('.ly')],all=LY.reduce((a,y)=>a+y.l.length,0);let T=[],say=h=>$('say').innerHTML=`<span>${h}</span><button id="again">Play again</button>`;
-const lit=n=>{R.forEach(e=>e.classList.toggle('on',e.dataset.n==n));document.querySelectorAll('.pick').forEach(b=>b.classList.remove('pick'))},stop=()=>{T.forEach(clearTimeout);T=[];R.forEach(e=>e.classList.remove('off'))},
-rest=()=>{lit(0);say(`<b>${all} listed stocks.</b> Tap a symbol to see the company.`)},
-one=n=>{const y=LY.find(y=>y.n==n);lit(n);say(`<b>${y.t}.</b> ${y.l.length?y.l.length+(y.l.length>1?' listed stocks':' listed stock'):'No listed company on my list yet'}.`)},
-/* energy lands first, then each layer is built on the one below, then a light climbs the stack */
-play5=()=>{stop();lit(0);R.forEach(e=>e.classList.add('off'));say('It starts with power.');[1,2,3,4,5].forEach(n=>T.push(setTimeout(()=>{R.find(e=>e.dataset.n==n).classList.remove('off');one(n)},250+(n-1)*1300)));T.push(setTimeout(rest,250+5*1300))};
-rest();
-$('cake').addEventListener('click',e=>{if(e.target.id==='again')return still?rest():play5();const y=e.target.closest('.ly');if(!y)return;stop();one(y.dataset.n);const b=e.target.closest('.sy button');if(b){b.classList.add('pick');say(`<b>${b.textContent}</b> ${b.dataset.c}`)}});
-if(!still){R.forEach(e=>e.classList.add('off'));const o5=new IntersectionObserver(e=>{if(e[0].isIntersecting){o5.disconnect();play5()}},{threshold:.35});o5.observe($('lys'))}}
+$('lys').insertAdjacentHTML('beforeend','<svg id="lens" viewBox="0 0 34 34" aria-hidden="true"><circle cx="14" cy="14" r="9"/><path d="M21 21l9 9"/></svg>');
+{const R=[...document.querySelectorAll('.ly')],row=n=>R.find(e=>e.dataset.n==n),all=LY.reduce((a,y)=>a+y.l.length,0),lens=$('lens'),
+ say=h=>{$('say').innerHTML=`<span>${h}</span>${still?'':`<button id="again">${run?'Pause':'Play'}</button>`}`},
+ lit=n=>{R.forEach(e=>e.classList.toggle('on',e.dataset.n==n));document.querySelectorAll('.pick').forEach(b=>b.classList.remove('pick'))};
+/* energy lands first and each layer is built on the one below. Then a lens keeps moving between layers: the search is still open. */
+const ORDER=[2,3,1,4,3,2,5,1];let run=!still,k=0,T,built=still,seen=false;
+const look=n=>{lit(n);const e=row(n);lens.style.opacity=1;lens.style.transform=`translateY(${e.offsetTop+(innerWidth<561?14:(e.offsetHeight-34)/2)}px)`;say('Which layer will build up the most economic value?')},
+ step=()=>{clearTimeout(T);if(!run||!seen||!built)return;look(ORDER[k++%ORDER.length]);T=setTimeout(step,1900)},
+ rest=h=>{run=false;clearTimeout(T);say(h)};
+$('cake').addEventListener('click',e=>{if(e.target.id==='again'){if(run)rest('Paused. Tap a symbol to see the company.');else{run=true;step()}$('again').focus();return}
+ const y=e.target.closest('.ly');if(!y||!built)return;look(y.dataset.n);const d=LY.find(l=>l.n==y.dataset.n),b=e.target.closest('.sy button');if(b)b.classList.add('pick');
+ rest(b?`<b>${b.textContent}</b> ${b.dataset.c}`:`<b>${d.t}.</b> ${d.l.length?d.l.length+' listed stock'+(d.l.length>1?'s':''):'No listed company on my list yet'}.`)});
+if(still)rest(`<b>${all} listed stocks.</b> Tap a symbol to see the company.`);
+else{R.forEach(e=>e.classList.add('off'));say('It starts with power.');
+ const build=()=>{[1,2,3,4,5].forEach(n=>setTimeout(()=>row(n).classList.remove('off'),200+(n-1)*450));setTimeout(()=>{built=true;step()},3000)};let began=false;
+ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen&&!began){began=true;build()}step()},{threshold:.25}).observe($('lys'))}}
 
 /* purchasing power of 100 over twenty years */
 const PW=[['United States','$',.09,.03,'S&P 500'],['India','₹',.12,.06,'Nifty']];
