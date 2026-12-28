@@ -13,6 +13,7 @@
 :root{color-scheme:light only;--bg:#f5f4ee;--ink:#141413;--mut:#5e5d59;--rule:#cfcdc4;--soft:#e9e7df}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-padding-top:28px}
+@media(max-width:999px){html{scroll-padding-top:64px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.75 "Source Serif 4",Georgia,serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -57,6 +58,20 @@ svg text{font-family:"Source Serif 4",Georgia,serif}
 .bar{display:flex;height:54px;border:1px solid var(--ink)}
 .bar i{font-style:normal;display:flex;align-items:center;padding-left:8px;font-size:17px;font-weight:600;overflow:hidden;white-space:nowrap;transition:width 1.3s cubic-bezier(.6,0,.2,1) .5s,padding .3s .5s}
 .bar i+i{border-left:1px solid var(--ink)}.wait .bar i{width:0!important;padding:0;border:0}.wait .bar i:first-child{width:100%!important}
+.in{margin-top:-6px}.in .bar{height:44px}.in .bar i:last-child{padding:0}.in small{display:flex;justify-content:flex-end;font-size:16px;margin-top:4px}
+.todo{white-space:nowrap;align-self:center;background:#141413;color:#f5f4ee;padding:1px 7px;font-weight:600;font-size:15px}
+.pull cite{display:block;font-size:17px;font-style:normal;line-height:1.5;margin-top:10px;color:var(--mut)}.pull cite b{color:var(--ink)}
+/* the five layers of AI */
+.ly{display:grid;grid-template-columns:52px 168px minmax(0,1fr);gap:4px 14px;align-items:center;width:100%;border:1px solid var(--ink);border-bottom:0;padding:12px 14px;cursor:pointer;transition:background .35s,color .35s,transform .7s cubic-bezier(.2,.9,.3,1.1),opacity .5s}
+.ly:last-child{border-bottom:1px solid var(--ink)}
+.ly .n{font-size:44px;line-height:1;font-weight:600}.ly h4{font-size:21px;line-height:1.2;font-weight:600}.ly h4 small{display:block;font-weight:400;font-size:15px;line-height:1.3;margin-top:2px}
+.sy{display:flex;flex-wrap:wrap;gap:5px}
+.sy button{font-size:16px;font-weight:600;letter-spacing:.02em;min-height:34px;padding:0 9px;border-color:currentColor;color:inherit;transition:transform .35s cubic-bezier(.2,.9,.3,1.4),opacity .3s;transition-delay:calc(var(--i)*22ms)}
+.sy em{font-size:16px;opacity:.8}
+.ly.on{background:var(--ink);color:var(--bg)}.ly.on .sy button{background:var(--bg);color:var(--ink)}.ly .sy button.pick{outline:3px solid currentColor;outline-offset:2px}.ly.on .sy button.pick{outline-color:var(--bg)}
+.ly.off{opacity:0;transform:translateY(-46px)}.ly.off .sy button{opacity:0;transform:scale(.4)}
+#say{position:sticky;bottom:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;margin:8px 0 0;font-size:18px;line-height:1.35}#say button{flex:none}
+.cake figcaption{margin-top:6px}
 /* reasons and matrix */
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:26px 32px;margin:22px 0}
 .two svg{width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -92,13 +107,13 @@ button{font:500 16px/1.2 "Source Serif 4",serif;color:var(--ink);background:none
 .rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px 32px;margin-top:22px}.rel h3{font-style:normal;margin:0 0 8px;font-size:20px}
 .rel ul{list-style:none;margin:0;padding:0}.rel li{padding:7px 0;font-size:16px;line-height:1.4}.rel small{display:block;color:#bdbab0;font-size:14px}
 footer{padding-block:24px 50px;color:var(--mut);font-size:15px;line-height:1.55}footer p{max-width:75ch;margin:0}
-@media(max-width:560px){.mx{grid-template-columns:1fr}.mx>div:nth-child(even){border-left:0}.mx>div+div{border-top:1px solid var(--ink)}.bar i{font-size:14px;padding-left:4px}.top{padding-top:14px}}
+@media(max-width:560px){.ly{grid-template-columns:34px 1fr;padding:12px}.ly .n{font-size:34px}.sy{grid-column:1/-1}.sy button{min-height:38px}.mx{grid-template-columns:1fr}.mx>div:nth-child(even){border-left:0}.mx>div+div{border-top:1px solid var(--ink)}.bar i{font-size:14px;padding-left:4px}.top{padding-top:14px}}
 @media(min-width:1000px){
 .grid{display:grid;grid-template-columns:236px minmax(0,1fr);gap:clamp(40px,6vw,84px)}.toc{display:none}
 .side{display:block;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:clamp(28px,5vw,60px) 4px 24px 0}
 .side p{font-size:21.6px;font-weight:500;line-height:1.2;margin:0 0 14px}
 .side a{display:grid;grid-template-columns:23px 1fr;color:var(--mut);text-decoration:none;font-size:17px;line-height:1.4;padding:6px 0}.side a:hover{color:var(--ink)}.side a[aria-current] span:last-child{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}}
-@media(min-width:1240px){.main{position:relative}.box{position:absolute;left:650px;right:0;margin:0}}
+@media(min-width:1240px){.main{position:relative}.cake{width:880px}.ly{grid-template-columns:60px 220px minmax(0,1fr)}.box{position:absolute;left:650px;right:0;margin:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -120,7 +135,7 @@ footer{padding-block:24px 50px;color:var(--mut);font-size:15px;line-height:1.55}
     <p class="kick">Day 1 of 4, December 2026</p>
     <div class="col"><p>I am long on US equities, the Wagons fund and the S&amp;P 500 index. My view is that companies in the AI ecosystem will compound faster and higher than alternative assets such as gold and Bitcoin.</p>
     <p>I have been selling stocks since the second half of 2025, and I bought nothing. In 2026 I sold Core Natural Resources (CNR), PulteGroup (PHM), Toll Brothers (TOL) and Occidental (OXY).</p>
-    <p>This note covers how I allocate, what I think investors in the Wagons fund should know, the viewpoints I changed in 2026 and how I am using <a href="https://amsrau.github.io/a-df2c1eb93006/">AI-led tools</a> to deepen my investing acumen.</p></div>
+    <p>This note covers how I allocate, what I think investors in the Wagons fund should know, the viewpoints I changed in 2026 and how I am using <a href="https://amsrau.github.io/a-df2c1eb93006/">AI-led tools</a> to research investment opportunities.</p></div>
   </div>
   <div class="col">
   <section class="s" id="allocation" data-t="Current and target allocation">
@@ -129,7 +144,10 @@ footer{padding-block:24px 50px;color:var(--mut);font-size:15px;line-height:1.55}
       <div id="alloc"></div></figure>
     <aside class="box"><h4>Why my communication on investing has come down</h4><p>We need to spend more time deepening our understanding of what we own, and less time following the daily news cycle.</p></aside>
     <p>My fixed income is in funds such as PDI.<sup><a href="#n-pdi" id="r-pdi">1</a></sup> My equity target is 60% and I hold 40%. The gap is deliberate. Until prices improve, that money stays in cash and fixed income funds. If prices turn favourable, I am open to taking equities up to 90%.</p>
-    <blockquote class="pull">Buying at the right price is as important as the stock I buy.</blockquote>
+    <blockquote class="pull">Buying at the right price is as important as the stock I buy.<cite>A principle I follow from <b>Warren Buffett</b>: “Price is what you pay; value is what you get.”</cite></blockquote>
+    <h3 id="five-layers">My 1% in AI: listed stocks across the five layers</h3>
+    <figure class="cake" id="cake"><div id="lys"></div><p id="say" aria-live="polite"></p>
+      <figcaption>The listed companies I am studying for the 1%, as a starting point for research. They come from the public filings of one AI-focused fund, Situational Awareness LP, plus Anthropic. The five layers follow Jensen Huang of NVIDIA. The placement of each company is mine.</figcaption></figure>
   </section>
 
   <section class="s" id="drivers" data-t="Two key drivers of my allocation">
@@ -166,15 +184,15 @@ footer{padding-block:24px 50px;color:var(--mut);font-size:15px;line-height:1.55}
   <section class="s" id="learned" data-t="The viewpoints I changed in 2026">
     <h2>5. The viewpoints I changed in 2026</h2>
     <div class="eds">
-      <div class="ed"><p>The S&amp;P 500 could return <del class="draw">10%</del> <ins>12% to 15%</ins> a year for a while.</p><p>AI could lift it, with the top ten companies doing most of the work. More on Day 2.</p></div>
+      <div class="ed"><p>The S&amp;P 500 could return <del class="draw">10%</del> <ins>12% to 15%</ins> a year till 2030, with drawdowns in some years.</p><p>AI could lift it, with the top ten companies doing most of the work. More on Day 2.</p></div>
       <div class="ed"><p><del class="draw">Europe and emerging markets</del> <ins>US markets</ins> look the most attractive to me.</p><p>Moving money is easy, but the yields may be lower after inflation and currency. Europe, India, Brazil and Turkey showed me again how weak the socialist approach is.</p></div>
       <div class="ed"><p>I will hold <del class="draw">no</del> <ins>1% of my assets in</ins> AI stocks.</p><p>It may grow to 10% in two to three years. Held long enough to pass on, it could become a 100-bagger.</p></div>
-      <div class="ed"><p>Long term means <del class="draw">one distant date</del> <ins>two dates: 60 to spend, 80 to pass on</ins>.</p><p>Which part of my portfolio will have compounded enough to spend at 60? That is now a key question for me.</p></div>
+      <div class="ed"><p>Long term means <del class="draw">one horizon</del> <ins>two horizons: 60 to spend, 80 to pass on</ins>.</p><p>Which part of my portfolio will have compounded enough to spend at 60? That is now a key question for me.</p></div>
     </div>
   </section>
 
   <section class="s" id="ai-tools" data-t="How I am using AI-led tools">
-    <h2>6. How I am using AI&#8209;led tools to deepen my investing acumen</h2>
+    <h2>6. How AI&#8209;led tools amplify my toolbox to research investment opportunities</h2>
     <ol class="l">
       <li><b><a href="https://amsrau.github.io/a-df2c1eb93006/">Pabrai Almanack</a>.</b> Mohnish's thinking, drawn from his public talks and letters. It is in beta, and you can use it.</li>
       <li><b>A valuation agent.</b> It automates most of the steps in valuing a stock.</li>
@@ -187,7 +205,7 @@ footer{padding-block:24px 50px;color:var(--mut);font-size:15px;line-height:1.55}
     <ol class="l">
       <li><b>A volatile market.</b> A 20% to 30% fall in the S&amp;P 500 would not surprise me. From today's level, that means 5,200 to 5,950.<sup><a href="#n-spx" id="r-spx">9</a></sup></li>
       <li><b>More disappointment in Indian equities.</b> When family bills rise at double-digit rates, a 15% return can shrink to almost nothing.</li>
-      <li><b>Buying when the market is down.</b> I will keep working on doing it quickly and calmly.</li>
+      <li><b>Buying when the market is down.</b> It's important to act swiftly when markets go through short-lived falls. I expect markets to stay exuberant till 2028, fuelled by AI investments.</li>
     </ol>
   </section>
 
@@ -278,6 +296,27 @@ document.querySelectorAll('[data-related]').forEach(b=>b.innerHTML=THREADS.map(h
 /* allocation */
 $('alloc').innerHTML=[['Today','',[[40,'e'],[40,'f'],[20,'c']]],['Target','cash and fixed income together',[[60,'e'],[30,'f'],[10,'g']]]]
  .map(([a,b,p])=>`<div class="row"><div><b>${a}</b><span style="color:var(--mut)">${b}</span></div><div class="bar">${p.map(([v,c])=>`<i style="width:${v}%;${{e:'background:#141413;color:#f5f4ee',f:'background:#77756e;color:#fff',c:'background:#cfcdc4',g:'background:#fff'}[c]}">${v}%</i>`).join('')}</div></div>`).join('');
+
+/* what sits inside equities. Fill in wagons and index (percent of all assets) when known. */
+const IN={target:60,ai:1,wagons:null,index:null};
+$('alloc').insertAdjacentHTML('beforeend',`<div class="row in"><div><b>Inside the ${IN.target}% in equities</b>${IN.wagons==null?'<span class="todo">Draft: split to add</span>':''}</div><div class="bar">${(IN.wagons==null?[[IN.target-IN.ai,'Wagons fund and S&P 500 index']]:[[IN.wagons,IN.wagons+'% Wagons'],[IN.index,IN.index+'% S&P 500']]).map(([v,t])=>`<i style="width:${v/IN.target*100}%;background:#e9e7df">${t}</i>`).join('')}<i style="width:${IN.ai/IN.target*100}%;background:#141413"></i></div><small>${IN.ai}% AI value chain</small></div>`);
+
+/* the five layers of AI: symbol, company */
+const LY=[[5,'Applications','Apps and agents people pay for',''],
+[4,'Models','The AI models themselves','ANT Anthropic'],
+[3,'Infrastructure','Clouds and data centres','CRWV CoreWeave|NBIS Nebius|CORZ Core Scientific|APLD Applied Digital|IREN IREN|RIOT Riot Platforms|CLSK CleanSpark|CIFR Cipher Digital|HUT Hut 8|BTDR Bitdeer|KEEL Keel Infrastructure, formerly Bitfarms|HIVE HIVE Digital|WYFI WhiteFiber|GLXY Galaxy Digital|SHAZ SharonAI|FRMI Fermi|VRT Vertiv|MOD Modexus Solutions, formerly Modine|KRC Kilroy Realty'],
+[2,'Chips','Processors, parts and memory','TSM TSMC|INTC Intel|AMD AMD|AVGO Broadcom|MRVL Marvell|CBRS Cerebras|ASML ASML|ONTO Onto Innovation|STM STMicroelectronics|TSEM Tower Semiconductor|VSH Vishay|LITE Lumentum|COHR Coherent|GLW Corning|MU Micron|SNDK Sandisk|WDC Western Digital|STX Seagate'],
+[1,'Energy','Power for the data centres','VST Vistra|CEG Constellation|TLN Talen|EQT EQT|BE Bloom Energy|TE T1 Energy|BW Babcock & Wilcox|PSIX Power Solutions|SEI Solaris Energy|PUMP ProPetro|LBRT Liberty Energy']].map(([n,t,d,l])=>({n,t,d,l:l?l.split('|').map(x=>[x.slice(0,x.indexOf(' ')),x.slice(x.indexOf(' ')+1)]):[]}));
+$('lys').innerHTML=LY.map(y=>`<div class="ly" data-n="${y.n}"><span class="n">${y.n}</span><h4>${y.t}<small>${y.d}</small></h4><div class="sy">${y.l.map(([s,c],i)=>`<button style="--i:${i}" data-c="${c}" title="${c}">${s}</button>`).join('')||'<em>No listed company on my list yet</em>'}</div></div>`).join('');
+{const R=[...document.querySelectorAll('.ly')],all=LY.reduce((a,y)=>a+y.l.length,0);let T=[],say=h=>$('say').innerHTML=`<span>${h}</span><button id="again">Play again</button>`;
+const lit=n=>{R.forEach(e=>e.classList.toggle('on',e.dataset.n==n));document.querySelectorAll('.pick').forEach(b=>b.classList.remove('pick'))},stop=()=>{T.forEach(clearTimeout);T=[];R.forEach(e=>e.classList.remove('off'))},
+rest=()=>{lit(0);say(`<b>${all} listed stocks.</b> Tap a symbol to see the company.`)},
+one=n=>{const y=LY.find(y=>y.n==n);lit(n);say(`<b>${y.t}.</b> ${y.l.length?y.l.length+(y.l.length>1?' listed stocks':' listed stock'):'No listed company on my list yet'}.`)},
+/* energy lands first, then each layer is built on the one below, then a light climbs the stack */
+play5=()=>{stop();lit(0);R.forEach(e=>e.classList.add('off'));say('It starts with power.');[1,2,3,4,5].forEach(n=>T.push(setTimeout(()=>{R.find(e=>e.dataset.n==n).classList.remove('off');one(n)},250+(n-1)*1300)));T.push(setTimeout(rest,250+5*1300))};
+rest();
+$('cake').addEventListener('click',e=>{if(e.target.id==='again')return still?rest():play5();const y=e.target.closest('.ly');if(!y)return;stop();one(y.dataset.n);const b=e.target.closest('.sy button');if(b){b.classList.add('pick');say(`<b>${b.textContent}</b> ${b.dataset.c}`)}});
+if(!still){R.forEach(e=>e.classList.add('off'));const o5=new IntersectionObserver(e=>{if(e[0].isIntersecting){o5.disconnect();play5()}},{threshold:.35});o5.observe($('lys'))}}
 
 /* purchasing power of 100 over twenty years */
 const PW=[['United States','$',.09,.03,'S&P 500'],['India','₹',.12,.06,'Nifty']];
