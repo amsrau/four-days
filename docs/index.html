@@ -45,6 +45,9 @@ p{margin-bottom:18px}
 .wait .draw,.draw.wait{background-size:0 var(--h,3px)}
 del.draw,s.draw{--y:56%;--h:2px;color:#949289}.wait del.draw,.wait s.draw{color:var(--ink)}
 .col{max-width:600px}
+.view{max-width:22em;font-size:clamp(27px,3.7vw,38px);line-height:1.32;font-weight:500;letter-spacing:-.008em;border-block:2px solid var(--ink);padding:26px 0 28px;margin:30px 0 34px;text-wrap:pretty}
+.view mark{color:var(--bg);background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 0/100% 100%;padding:0 .18em .06em;margin:0 -.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .9s cubic-bezier(.5,0,.2,1) .5s,color .4s .75s}
+.view.wait mark{background-size:0 100%;color:var(--ink)}
 section.s{padding-top:34px;margin-bottom:26px}
 sup{line-height:0;font-size:12px}sup a{font-weight:500;text-decoration:none;background:rgba(255,255,255,.17);border-radius:3px;padding:2px 4px;margin-left:2px;position:relative}sup a::after{content:"";position:absolute;inset:-12px -8px}
 sup a:hover{background:var(--ink);color:var(--bg)}
@@ -136,7 +139,9 @@ footer{padding-block:24px 50px;color:var(--mut);font-size:15px;line-height:1.55}
     <h1>It's time to take an <span class="draw" style="--d:.2s">asset allocation</span> view</h1>
     <p class="sub">instead of <s class="draw" style="--d:1s">equities only</s></p>
     <p class="kick">Day 1 of 4, December 2026</p>
-    <div class="col"><p>I am long on US equities, the Wagons fund and the S&amp;P 500 index. My view is that companies in the AI ecosystem will compound faster and higher than alternative assets such as gold and Bitcoin.</p>
+    <div class="col"><p>I am long on US equities, the Wagons fund and the S&amp;P 500 index.</p></div>
+    <p class="view">My view is that companies in the AI ecosystem will <mark>compound faster and higher</mark> than alternative assets such as gold and Bitcoin.</p>
+    <div class="col">
     <p>I have been selling stocks since the second half of 2025, and I bought nothing. In 2026 I sold Core Natural Resources (CNR), PulteGroup (PHM), Toll Brothers (TOL) and Occidental (OXY).</p>
     <p>This note covers how I allocate, what I think investors in the Wagons fund should know, the viewpoints I changed in 2026 and how I am using <a href="https://amsrau.github.io/a-df2c1eb93006/">AI-led tools</a> to research investment opportunities.</p></div>
   </div>
@@ -277,7 +282,7 @@ document.querySelectorAll('.main').forEach(m=>new ResizeObserver(()=>place(m)).o
 
 /* lines and bars that draw once, when first seen */
 if(!still){const io=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);setTimeout(()=>e.target.classList.remove('wait'),350)}}),{threshold:.35});
- document.querySelectorAll('.open h1,.open .sub,#al,.ed').forEach(e=>{e.classList.add('wait');io.observe(e)})}
+ document.querySelectorAll('.open h1,.open .sub,.view,#al,.ed').forEach(e=>{e.classList.add('wait');io.observe(e)})}
 
 /* days, contents, routing */
 let cur=1;
